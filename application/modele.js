@@ -6,7 +6,7 @@ export const actions={'FC':'Formation continue','EPP-AC':'EPP · Audit clinique'
 export const modes={CV:'Classe virtuelle',EL:'E-learning'};
 export const badges={CV:'Classe virtuelle',DPC:'Formation continue DPC',PI:'Programme intégré',AC:'Audit clinique EPP'};
 export const json=async path=>{
-  const r=await fetch(path);
+  const r=await fetch(path+(document.documentElement.dataset.ressources||''));
   if(!r.ok)throw Error('Fichier indisponible — '+path);
   return r.json();
 };

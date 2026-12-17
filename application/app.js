@@ -462,7 +462,7 @@ async function aller(dest){
   if(vue===dest&&dest==='editeur')return;
   if(!['editeur','modeles'].includes(dest))return;
   const model=dest==='modeles';
-  if(model)cartes=index.map((m,i)=>({...modele(i),id:m.id,index:i,thumb:'application/donnees/'+m.id+'.webp'}));
+  if(model)cartes=index.map((m,i)=>({...modele(i),id:m.id,index:i,thumb:'application/donnees/'+m.id+'.webp'+(document.documentElement.dataset.ressources||'')}));
   vue=dest;barre();lib.hidden=dest==='editeur';$('#editeur').hidden=!lib.hidden;
   if(lib.hidden)return;
   galerieModeles();

@@ -49,5 +49,30 @@
     "id": "GENERIQUE_DPC_EL_EPP-VC_INDEM",
     "nom": "Modèle générique · EPP VC e-learning",
     "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_CV_FC_1J_COUT",
+    "nom": "Modèle générique · FC 1 jour · COÛT",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_CV_FC_2J_COUT",
+    "nom": "Modèle générique · FC 2 jours · COÛT",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_CV_PI-VC_1J_INDEM",
+    "nom": "Modèle générique · PI VC 1 jour",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_CV_PI-VC_2J_INDEM",
+    "nom": "Modèle générique · PI VC 2 jours",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_EL_PI-VC_INDEM",
+    "nom": "Modèle générique · PI VC e-learning",
+    "generique": true
   }
 ]

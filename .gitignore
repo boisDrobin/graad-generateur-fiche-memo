@@ -44,6 +44,11 @@
 !/application/donnees/GENERIQUE_DPC_EL_FC_INDEM.webp
 !/application/donnees/GENERIQUE_DPC_CV_EPP-VC_2J_INDEM.webp
 !/application/donnees/GENERIQUE_DPC_EL_EPP-VC_INDEM.webp
+!/application/donnees/GENERIQUE_DPC_CV_FC_1J_COUT.webp
+!/application/donnees/GENERIQUE_DPC_CV_FC_2J_COUT.webp
+!/application/donnees/GENERIQUE_DPC_CV_PI-VC_1J_INDEM.webp
+!/application/donnees/GENERIQUE_DPC_CV_PI-VC_2J_INDEM.webp
+!/application/donnees/GENERIQUE_DPC_EL_PI-VC_INDEM.webp
 !/moteur/charte.js
 !/moteur/export.js
 !/moteur/rendu.js
@@ -63,6 +68,11 @@
 !/temoins/GENERIQUE_DPC_EL_FC_INDEM.json
 !/temoins/GENERIQUE_DPC_CV_EPP-VC_2J_INDEM.json
 !/temoins/GENERIQUE_DPC_EL_EPP-VC_INDEM.json
+!/temoins/GENERIQUE_DPC_CV_FC_1J_COUT.json
+!/temoins/GENERIQUE_DPC_CV_FC_2J_COUT.json
+!/temoins/GENERIQUE_DPC_CV_PI-VC_1J_INDEM.json
+!/temoins/GENERIQUE_DPC_CV_PI-VC_2J_INDEM.json
+!/temoins/GENERIQUE_DPC_EL_PI-VC_INDEM.json
 !/assets/backgrounds/fond-commun.png
 !/assets/decorations/masque-image-place-c12448af.png
 !/assets/decorations/pastille-place-556d26db.png

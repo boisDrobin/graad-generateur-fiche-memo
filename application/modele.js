@@ -14,9 +14,9 @@ export const [commun,index,grille]=await Promise.all(['temoins/commun.json','tem
 export const sources=await Promise.all(index.map(m=>json('temoins/'+m.id+'.json')));
 export const professions=Object.fromEntries(Object.entries(grille.professions).map(([k,p])=>[k,p.nom]));
 export const choixPhoto=new Set(sources.map(d=>d.photo.source));
-// En EPP DPC, la classe virtuelle conserve le macaron CV du document d'origine.
-// Seul l'e-learning utilise le macaron dédié aux vignettes cliniques.
-const vignettes=d=>d.action==='EPP-VC'&&d.financeur==='DPC'&&sources.find(s=>
+// Seules les associations validées du catalogue sont disponibles pour les VC.
+// En ligne, EPP et PI gardent chacun leur macaron. En classe virtuelle, le macaron est CV.
+const vignettes=d=>['EPP-VC','PI-VC'].includes(d.action)&&d.financeur==='DPC'&&sources.find(s=>
   s.financeur===d.financeur&&s.modalite===d.modalite&&s.action===d.action);
 if(sources.some(s=>s.macaron==='VC'))badges.VC='Vignettes cliniques EPP';
 export const sansMacaronVC=d=>d.action.endsWith('VC')&&!vignettes(d);

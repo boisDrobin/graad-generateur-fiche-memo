@@ -7,15 +7,53 @@ function ajouter(p,t,b){
   if(p.gras.at(-1)?.[1]===n)p.gras.at(-1)[1]+=t.length;
   else p.gras.push([n,n+t.length]);
 }
-export function marque(s){
+export function marque(source){
+  const {texte:s,gras}=typeof source==='string'?paragraphe(source):source;
   const p=paragraphe();
+  // Conserver le gras collé en dehors des **marques** saisies au clavier.
+  function copier(a,b){
+    for(const [x,y] of gras){
+      if(x>=b||y<=a)continue;
+      ajouter(p,s.slice(a,x),false);
+      ajouter(p,s.slice(Math.max(a,x),Math.min(y,b)),true);
+      a=Math.min(y,b);
+    }
+    ajouter(p,s.slice(a,b),false);
+  }
   let i=0;
   for(const m of s.matchAll(/\*\*(.+?)\*\*/g)){
-    ajouter(p,s.slice(i,m.index),false);
+    copier(i,m.index);
     ajouter(p,m[1],true);i=m.index+m[0].length;
   }
-  ajouter(p,s.slice(i),false);
+  copier(i,s.length);
   return p;
+}
+// La fenêtre de collage est un champ texte. Reporter les plages de gras du
+// presse-papiers à chaque modification, y compris si une ligne est insérée.
+export function modifierListe(ps,texte,curseur){
+  const avant=ps.map(p=>p.texte).join('\n');
+  let debut=0,fin=avant.length,apres=texte.length;
+  while(debut<curseur&&debut<fin&&avant[debut]===texte[debut])debut++;
+  while(fin>debut&&apres>debut&&avant[fin-1]===texte[apres-1]){fin--;apres--;}
+  const plages=[];
+  let pos=0;
+  for(const p of ps){
+    for(const [a,b] of p.gras){
+      const x=pos+a,y=pos+b;
+      if(y<=debut)plages.push([x,y]);
+      else if(x>=fin)plages.push([x+apres-fin,y+apres-fin]);
+      else if(x<debut&&y>fin)plages.push([x,y+apres-fin]);
+      else if(x<debut)plages.push([x,debut]);
+      else if(y>fin)plages.push([apres,y+apres-fin]);
+    }
+    pos+=p.texte.length+1;
+  }
+  pos=0;
+  return texte.split('\n').map(s=>{
+    const gras=plages.map(([x,y])=>[Math.max(0,x-pos),Math.min(s.length,y-pos)]).filter(([x,y])=>x<y);
+    pos+=s.length+1;
+    return {texte:s,gras};
+  });
 }
 export function texteHTML(p){
   let s='',i=0;
@@ -26,7 +64,8 @@ export function texteHTML(p){
 }
 export const affiche=ps=>ps.map(p=>'<div>'+(texteHTML(p)||'<br>')+'</div>').join('');
 export function nettoyerPuce(p){
-  const prefix=p.texte.match(/^\s*(?:(?:[•⁃◦▪●○∙‣◆▶✓✔*–—-]|\d{1,3}[.)]|[a-zA-Z]\))[\t \u00a0]*)+/u);
+  // Ne pas confondre un signe négatif ou le début d'un décimal avec une puce.
+  const prefix=p.texte.match(/^\s*(?:(?:[•⁃◦▪●○∙‣◆▶✓✔*]|[–—-](?!\s*[.,]?\p{N})|\d{1,3}\.(?=\s|$)|(?:\d{1,3}|[a-zA-Z])\))[\t \u00a0\u202f]*)+/u);
   const a=prefix?.[0].length??0;
   const texte=p.texte.slice(a).trimEnd();
   return {texte,gras:p.gras.map(([x,y])=>[Math.max(x-a,0),Math.min(y-a,texte.length)]).filter(([x,y])=>x<y)};
@@ -47,7 +86,7 @@ export function depuisDOM(el,collage=false){
   function fin(force=false){if(p||force)ps.push(p||paragraphe());p=null;}
   function visite(n,b=false){
     if(n.nodeType===3){
-      const t=n.data.replace(/\u00a0/g,' ').replace(/[\u200b\ufeff]/g,'');
+      const t=n.data.replace(/[\u200b\ufeff]/g,'');
       if(!t||collage&&!t.trim()&&/[\n\r\t]/.test(t))return;
       const lines=collage?[t.replace(/[\n\r]+/g,' ')]:t.split(/\r?\n/);
       lines.forEach((s,i)=>{if(i)fin(true);ajouter(p??=paragraphe(),s,b);});

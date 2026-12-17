@@ -116,7 +116,7 @@ export async function rendreFiche(d,commun,options={}){
 
   const [base,x,y,a,f]=info.tarif,fee=d.tarif;
   fixe('tarif',fee.libelle,S.etiquette,[info.axes,base,info.largeurLabel]);
-  if(fee.texte.includes('{montant}')){
+  if(fee.libelle==='INDEM'&&fee.texte.includes('{montant}')){
     if(!Number.isSafeInteger(fee.centimes)||fee.centimes<0)throw Error('Montant en centimes manquant ou invalide.');
     const amount=(fee.centimes/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
     const [before,after]=fee.texte.split('{montant}');

@@ -109,7 +109,8 @@ export function typographie(ctx, options={}){
   function simple(text,style,limit){
     const lines=[];
     let line='';
-    for(const word of text.match(/[^\s-]+-?|-|\s+/gu)||[]){
+    // Les espaces insécables ordinaires et fines appartiennent au groupe mesuré.
+    for(const word of text.match(/(?:[^\s-]|[\u00a0\u202f])+-?|-|(?:(?![\u00a0\u202f])\s)+/gu)||[]){
       const candidate=line+word;
       if(line.trim() && word.trim() && !/^[?!:;,]/.test(word) && largeur(candidate,style)>limit){
         lines.push(line.trimEnd());
@@ -147,7 +148,7 @@ export function typographie(ctx, options={}){
   function composer(p,limit,hyphen,exclue=-1){
     const style=styles.corps;
     const space=largeur(' ',style);
-    const words=Array.from(p.texte.matchAll(/\S+/gu),m=>({
+    const words=Array.from(p.texte.matchAll(/(?:\S|[\u00a0\u202f])+/gu),m=>({
       start:m.index,end:m.index+m[0].length,
       cuts:[...Array.from(m[0].matchAll(/-/g),q=>({end:m.index+q.index+1,tiret:false})),
             ...(hyphen?cesures(m[0],param).map(i=>({end:m.index+i,tiret:true})):[])]

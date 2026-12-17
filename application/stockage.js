@@ -1,4 +1,4 @@
-import {actions,professions,choixPhoto,vierge,champsAuto,badges,nomFiche} from './modele.js';
+import {actions,professions,choixPhoto,vierge,champsAuto,badges,nomFiche,valeurs} from './modele.js';
 
 export function copie(d){
   const {photo,...data}=d;
@@ -36,9 +36,12 @@ const versURI=file=>new Promise((resolve,reject)=>{
   const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(file);
 });
 export async function sauvegarde(ds){
-  const fiches=[];
+  const fiches=[],automatiques=[];
   for(const row of ds){
     const d=copie(row);
+    // Hors des fiches pour rester lisible par les anciens lecteurs de la version 1.
+    const affichage=valeurs(d);
+    automatiques.push(Object.fromEntries(champsAuto.filter(k=>!Object.hasOwn(d.custom,k)).map(k=>[k,affichage[k]])));
     if(d.photo){
       const blob=d.photo.fichier||await (await fetch(d.photo.source)).blob();
       d.photo.image=await versURI(blob);
@@ -46,7 +49,7 @@ export async function sauvegarde(ds){
     }
     fiches.push(d);
   }
-  return new Blob([JSON.stringify({format:'graad-sante',version:1,fiches})],{type:'application/json'});
+  return new Blob([JSON.stringify({format:'graad-sante',version:1,fiches,automatiques})],{type:'application/json'});
 }
 function valide(test){if(!test)throw Error('Sauvegarde incomplète ou incompatible. Aucune fiche importée.');}
 const objet=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -59,13 +62,23 @@ export async function relire(fichier){
   let b;
   try{b=JSON.parse((await fichier.text()).replace(/^\uFEFF/,''));}catch{throw Error('Le fichier de sauvegarde est illisible.');}
   valide(b?.format==='graad-sante'&&b.version===1&&Array.isArray(b.fiches)&&b.fiches.length);
-  for(const d of b.fiches){
+  if(b.automatiques!==undefined)valide(Array.isArray(b.automatiques)&&b.automatiques.length===b.fiches.length);
+  for(const [index,d] of b.fiches.entries()){
     const ex=vierge();
     valide(objet(d)&&Object.keys(d).every(k=>Object.hasOwn(ex,k)));
     for(const [k,v] of Object.entries(ex))valide(typeof v===typeof d[k]);
     valide(Object.hasOwn(actions,d.action)&&['DPC','FIF PL'].includes(d.financeur)&&['EL','CV'].includes(d.modalite)&&['COÛT','INDEM'].includes(d.typeTarif));
     valide(Array.isArray(d.professions)&&d.professions.every(p=>Object.hasOwn(professions,p)));
     valide(objet(d.custom)&&Object.entries(d.custom).every(([k,s])=>champsAuto.includes(k)&&chaine(s)));
+    if(b.automatiques){
+      const saved=b.automatiques[index];
+      valide(objet(saved)&&Object.entries(saved).every(([k,s])=>champsAuto.includes(k)&&chaine(s)));
+      const propositions=valeurs(d);
+      // Garder les automatismes actifs sauf si une évolution altère le rendu enregistré.
+      for(const [k,s] of Object.entries(saved)){
+        if(!Object.hasOwn(d.custom,k)&&s!==propositions[k])d.custom[k]=s;
+      }
+    }
     valide(!d.custom.macaron||Object.hasOwn(badges,d.custom.macaron));
     valide(objet(d.commun)&&Object.keys(ex.commun).every(k=>k==='legales'?Array.isArray(d.commun[k])&&d.commun[k].length===2&&d.commun[k].every(chaine):chaine(d.commun[k])));
     valide(objet(d.composition)&&Object.entries(d.composition).every(([k,v])=>['cesureResume','cesureObjectifs'].includes(k)?typeof v==='boolean':

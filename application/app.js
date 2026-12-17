@@ -1,7 +1,7 @@
 import {ic} from './icones.js';
 import {$,$$,btn,fermer,dialogue,menu,confirmer,message,erreur,note,entree} from './ui.js';
 import {rubriques,actions,modes,index,professions,grille,modele,vierge,nomFiche,nomExport,nettoyerNom,champsAuto,contexte,valeurs,calcul,centimes,euro,mesure,total,compter,paragraphe} from './modele.js';
-import {html,depuisDOM,pressePapier,nettoyerPuce,inserer,fusion,analyser,importables,affiche,marque} from './texte.js';
+import {html,depuisDOM,pressePapier,nettoyerPuce,inserer,fusion,analyser,importables,affiche,marque,modifierListe} from './texte.js';
 import {formulaire,budget,origine} from './formulaire.js';
 import {initApercu,composer,echelle,rafraichir,glisser,cadrer,photo,photoDirecte} from './apercu.js';
 import {copie,decoder,sauvegarde,relire} from './stockage.js';
@@ -302,8 +302,8 @@ function importJSON(){
     changer('',()=>{
       for(const el of checked){
         const key=el.dataset.import;
+        if(key==='cout'&&data[key]!==d.cout)d.grasCout=[];
         set(key,data[key]);
-        if(key==='cout')d.grasCout=[];
       }
     },true);
     entete();message('Import appliqué · Ctrl+Z pour annuler');
@@ -322,19 +322,23 @@ function importJSON(){
   };
 }
 function collerObjectifs(){
-  let ps;
+  let ps,modifiee=false;
   dialogue('Coller plusieurs objectifs',`<p>Un objectif par ligne. Les puces et la numérotation seront retirées.</p>
     <textarea id="blocObj" aria-label="Liste des objectifs" rows="9" autofocus></textarea>
     <label class="check"><input type="checkbox" id="remplacer">Remplacer la liste existante</label>`,'Intégrer les objectifs',()=>{
-    const rows=(ps??$('#blocObj').value.split('\n').map(marque)).map(nettoyerPuce).filter(p=>p.texte);
+    const lignes=ps&&!modifiee?ps:(ps??$('#blocObj').value.split('\n')).map(marque);
+    const rows=lignes.map(nettoyerPuce).filter(p=>p.texte);
     if(!rows.length)throw Error('Collez au moins un objectif.');
     changer('',()=>d.objectifs=$('#remplacer').checked?rows:[...d.objectifs,...rows],true);
   });
   const a=$('#blocObj');
-  a.oninput=()=>ps=null;
+  a.oninput=()=>{
+    modifiee=true;
+    ps=ps?.some(p=>p.gras.length)?modifierListe(ps,a.value,a.selectionStart):null;
+  };
   a.onpaste=e=>{
     if(a.value&&a.selectionEnd-a.selectionStart!==a.value.length)return;
-    e.preventDefault();ps=pressePapier(e.clipboardData);
+    e.preventDefault();ps=pressePapier(e.clipboardData);modifiee=false;
     a.value=ps.map(p=>p.texte).join('\n');
   };
 }

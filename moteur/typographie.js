@@ -145,7 +145,7 @@ export function typographie(ctx, options={}){
     }
     return spans;
   }
-  function composer(p,limit,hyphen,exclue=-1){
+  function composer(p,limit,hyphen,exclue=-1,espaceMini){
     const style=styles.corps;
     const space=largeur(' ',style);
     const words=Array.from(p.texte.matchAll(/(?:\S|[\u00a0\u202f])+/gu),m=>({
@@ -167,7 +167,7 @@ export function typographie(ctx, options={}){
         const court=limit<20*style.size;
         const final=j===words.length-1;
         const prevGap=best?.spaces?(limit-best.sum)/best.spaces/space:Infinity;
-        const min=!final && !hyphen && prevGap<3.5?1:param.espaceMini;
+        const min=espaceMini??(!final && !hyphen && prevGap<3.5?1:param.espaceMini);
         const finCourte=j>i && !court && j>=words.length-3 && words.at(-1).end-words.at(-1).start<10 && /^et$/i.test(p.texte.slice(a,word.end))
           && used+spaces*space+largeur(p.texte.slice(a).trimEnd(),style)>limit;
         const fits=!finCourte && used+width+spaces*space*min<=limit;
@@ -207,14 +207,14 @@ export function typographie(ctx, options={}){
     }
     return lines;
   }
-  function paragraphe(p,limit,hyphen=true){
-    const lines=composer(p,limit,hyphen);
+  function paragraphe(p,limit,hyphen=true,espaceMini){
+    const lines=composer(p,limit,hyphen,-1,espaceMini);
     // Un dernier groupe de lignes très inégal peut venir d'une césure tardive.
     // Essayer la coupure précédente. Garder la hauteur, éviter de nouvelles
     // césures et préférer une fin plus pleine si elle soulage l'avant-dernière.
     const [a,b,c]=lines.slice(-3);
     if(c && a.tiret && a.ratio>param.espaceMax && b.ratio<1 && !b.tiret){
-      const alt=composer(p,limit,hyphen,a.fin);
+      const alt=composer(p,limit,hyphen,a.fin,espaceMini);
       const [x,y,z]=alt.slice(-3);
       if(alt.length===lines.length && x.tiret && !y.tiret && y.ratio>=1 &&
         Math.max(x.ratio,y.ratio)<2*param.espaceMax && z.largeur>c.largeur && z.largeur<=limit)return alt;

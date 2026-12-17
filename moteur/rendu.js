@@ -85,7 +85,8 @@ export async function rendreFiche(d,commun,options={}){
   const label=d.labelReference??('Référence '+(d.financeur==='DPC'?'DPC':'NACPRO'));
   ligne('reference',h.reference[0],h.reference[1],[t.segment(label,S.reference,{font:'M700'}),
     t.segment(' : '+d.reference,S.reference)],h.reference[2],true);
-  const title=t.simple(d.titre,S.titre,h.largeur);
+  const largeurTitre=d.placement?.largeurTitre??h.largeur;
+  const title=t.simple(d.titre,S.titre,largeurTitre);
   const audience=(d.labelPublic??'Publics concernés')+' : '+(Array.isArray(d.publics)?d.publics.join(', '):d.publics);
   const long=t.largeur(audience,S.publics)>h.publicLargeur;
   const ps=long?S.publicsLongs:S.publics, step=long?h.pasLong:h.pasPublic;
@@ -99,7 +100,8 @@ export async function rendreFiche(d,commun,options={}){
   const b=C.colonnes;
   const indent=layout.retraitObjectifs??b.retraitObjectifs;
   const large=indent>=b.seuilLarge;
-  title.forEach((s,i)=>fixe('titre',s,S.titre,[large?h.titreLarge:h.titreX,ty+i*h.pas,h.largeur],false));
+  const titreX=d.placement?.titreX??(large?h.titreLarge:h.titreX);
+  title.forEach((s,i)=>fixe('titre',s,S.titre,[titreX,ty+i*h.pas,largeurTitre],false));
   publics.forEach((s,i)=>fixe('publics',s,ps,[h.publicX,py+i*step,h.publicLargeur],false));
 
   const info=C.infos;
@@ -125,7 +127,7 @@ export async function rendreFiche(d,commun,options={}){
     const somme=[t.segment(before.slice(pre.txt.length),S.indem,blanc),t.segment(amount,S.accroche,blanc),
       t.segment(after.slice(0,after.length-post.txt.length),S.indem,blanc)];
     const width=somme[1].w;
-    const rect=[Math.round(x+pre.w+somme[0].w+info.decalage[0]),Math.round(y+info.decalage[1]),Math.round(width+info.margeFond),img.surlignage.height];
+    const rect=[Math.round(x+pre.w+somme[0].w+info.decalage[0]),Math.round(y+info.decalage[1]),d.placement?.largeurSurlignage??Math.round(width+info.margeFond),img.surlignage.height];
     ctx.drawImage(img.surlignage,...rect);
     journal.montant=rect;
     ligne('tarif',x,y,[pre,...somme,post],info.droite-x);
@@ -151,17 +153,17 @@ export async function rendreFiche(d,commun,options={}){
     Math.min(b.haut+layout.espaceObjectifs,b.bas-(n-1)*dy-b.premiereBase-S.corps.size*0.25));
   let oy=topObj+b.premiereBase;
   objs.forEach((ls,i)=>{
-    const point=[large?b.xPuceLarge:b.xPuce,Math.round(oy-b.avancePuce)];
+    const point=[large?b.xPuceLarge:b.xPuce,Math.round(oy-b.avancePuce)+(d.placement?.decalagesPuces?.[i]??0)];
     ctx.drawImage(img.puce,...point);
     journal.puces.push(point);
     ls.forEach((p,k)=>corps('objectifs',p,i,b.debut+indent,oy+k*dy,ow));
     oy+=dy*(Math.max(1,ls.length)+1);
   });
-  const rx=large?b.resumeLarge:b.resumeX;
+  const rx=d.placement?.resumeX??(large?b.resumeLarge:b.resumeX);
   const rw=b.fin-rx;
   let ry=b.haut+(layout.espaceResume??b.espaceResume)+b.premiereBase;
   d.resume.forEach((p,i)=>{
-    const lines=t.paragraphe(p,rw,layout.cesureResume??true);
+    const lines=t.paragraphe(p,rw,layout.cesureResume??true,d.placement?.espaceMiniResume);
     lines.forEach((line,k)=>corps('resume',line,i,rx,ry+k*px(b.pasResume),rw));
     ry+=Math.max(1,lines.length)*px(b.pasResume);
   });

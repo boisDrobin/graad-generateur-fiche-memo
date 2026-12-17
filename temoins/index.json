@@ -22,5 +22,13 @@
   {
     "id": "KINE_EL_EPP-AC_7H_239",
     "nom": "Kinésithérapie · EPP"
+  },
+  {
+    "id": "PEDIATRE_CV_EPP_7H_190_EAP",
+    "nom": "Pédiatrie"
+  },
+  {
+    "id": "DENTISTE_CV_FC_9H_215_CBE",
+    "nom": "Chirurgie dentaire"
   }
 ]

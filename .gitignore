@@ -38,6 +38,8 @@
 !/application/donnees/KINE_CV_FC_7H_9b616_GON.webp
 !/application/donnees/KINE_EL_EPP-AC_7H_239.webp
 !/application/donnees/MIXTE_CV_FC_16H_003_XXX.webp
+!/application/donnees/PEDIATRE_CV_EPP_7H_190_EAP.webp
+!/application/donnees/DENTISTE_CV_FC_9H_215_CBE.webp
 !/moteur/charte.js
 !/moteur/export.js
 !/moteur/rendu.js
@@ -51,6 +53,8 @@
 !/temoins/KINE_CV_FC_7H_9b616_GON.json
 !/temoins/KINE_EL_EPP-AC_7H_239.json
 !/temoins/MIXTE_CV_FC_16H_003_XXX.json
+!/temoins/PEDIATRE_CV_EPP_7H_190_EAP.json
+!/temoins/DENTISTE_CV_FC_9H_215_CBE.json
 !/assets/backgrounds/fond-commun.png
 !/assets/decorations/masque-image-place-c12448af.png
 !/assets/decorations/pastille-place-556d26db.png
@@ -75,3 +79,5 @@
 !/assets/visuels/kine-cv-place-6a51d7ac.png
 !/assets/visuels/kine-el-place-e0c346d2.png
 !/assets/visuels/mixte-cv-place-0feb370e.png
+!/assets/visuels/pediatre-cv-place-edfcf565.png
+!/assets/visuels/dentiste-cv-place-2f6ccef7.png

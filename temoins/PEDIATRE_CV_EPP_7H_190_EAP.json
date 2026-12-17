@@ -1,0 +1,134 @@
+{
+  "financeur": "DPC",
+  "reference": "94632626190",
+  "labelReference": "Référence DPC",
+  "modalite": "CV",
+  "action": "EPP-VC",
+  "macaron": "CV",
+  "pastille": "CLASSE VIRTUELLE",
+  "titre": "Diagnostic des éruptions fébriles atypiques en pédiatrie - niveau 2",
+  "publics": "Médecins - Pédiatrie",
+  "professions": [
+    "medecins"
+  ],
+  "heures": 7,
+  "jours": 1,
+  "intituleFormat": "Vignettes cliniques en classe virtuelle",
+  "descriptionFormat": "Participez à la classe virtuelle depuis n’importe quel lieu équipé d’une connexion internet.",
+  "descriptionDuree": "Formation en classe virtuelle sur une journée",
+  "tarif": {
+    "libelle": "INDEM",
+    "centimes": 31500,
+    "texte": "Recevez jusqu’à {montant} d’indemnités",
+    "financement": "Formation éligible aux financements DPC",
+    "reserve": "(sous réserve de la disponibilité de vos droits)",
+    "emphasis": "DPC"
+  },
+  "objectifs": [
+    {
+      "texte": "Affiner le diagnostic différentiel devant une éruption fébrile atypique chez l’enfant",
+      "gras": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "texte": "Renforcer le raisonnement clinique face à des tableaux complexes ou trompeurs",
+      "gras": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "texte": "Repérer précocement les situations graves ou urgentes",
+      "gras": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "texte": "Choisir les examens complémentaires et les traitements les plus pertinents",
+      "gras": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "texte": "Adapter la prise en charge et l’orientation tout en sécurisant la communication avec les familles",
+      "gras": [
+        [
+          0,
+          7
+        ]
+      ]
+    }
+  ],
+  "resume": [
+    {
+      "texte": "Cette formation DPC, organisée sous forme de classe virtuelle, a pour objectif d’approfondir le raisonnement clinique des pédiatres à partir de l’interprétation d’éruptions fébriles de l’enfant complexes, atypiques, ou graves.",
+      "gras": [
+        [
+          144,
+          226
+        ]
+      ]
+    },
+    {
+      "texte": "Basée sur des images comportant des pièges diagnostiques, elle vise à affiner l’analyse sémiologique, à repérer des situations d’urgence parfois difficiles à identifier sur l’image seule, et à orienter rapidement vers une prise en charge adaptée ou spécialisée.",
+      "gras": [
+        [
+          36,
+          56
+        ],
+        [
+          104,
+          186
+        ]
+      ]
+    },
+    {
+      "texte": "Elle permet également d’optimiser les décisions thérapeutiques et la communication avec les familles dans des contextes à fort enjeu, afin de sécuriser le parcours de soins et de limiter les erreurs ou retards de prise en charge.",
+      "gras": []
+    }
+  ],
+  "photo": {
+    "source": "assets/visuels/pediatre-cv-place-edfcf565.png",
+    "zoom": 1,
+    "dx": -4,
+    "dy": -18,
+    "taillePlacee": true
+  },
+  "placement": {
+    "titreX": 183.547,
+    "largeurTitre": 1736,
+    "resumeX": 1066.073,
+    "espaceMiniResume": 0.8,
+    "decalagesPuces": [
+      1,
+      0,
+      0,
+      -1,
+      -1
+    ],
+    "largeurSurlignage": 191
+  },
+  "composition": {
+    "margePublic": 85.375,
+    "espaceTitrePublic": 99.458,
+    "retraitObjectifs": 78,
+    "ecartPastille": 176.168,
+    "espaceObjectifs": 41.668,
+    "interligneObjectifs": 12,
+    "espaceResume": 59.668,
+    "cesureResume": false,
+    "cesureObjectifs": true
+  }
+}

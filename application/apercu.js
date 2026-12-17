@@ -1,13 +1,13 @@
 import {charte as C} from '../moteur/charte.js';
 import {rendreFiche,placerPhoto} from '../moteur/rendu.js';
-import {pourRendu,controles,valeurs} from './modele.js';
+import {pourRendu,controles,valeurs,sansMacaronVC} from './modele.js';
 import {decoder} from './stockage.js';
 import {$,btn} from './ui.js';
 
 const ressource=path=>{const img=new Image();img.src='assets/'+path;return img;};
 const masque=ressource(C.image.cache);
 const macarons=Object.fromEntries(Object.entries(C.macarons).map(([id,[path]])=>[id,ressource('macarons/'+path)]));
-function choix(d){return d.action.endsWith('VC')?'':valeurs(d).macaron;}
+function choix(d){return sansMacaronVC(d)?'':valeurs(d).macaron;}
 export async function composer(d){
   const image=await decoder(d.photo);
   const resultat=await rendreFiche(pourRendu(d,image),d.commun);

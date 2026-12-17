@@ -1,0 +1,138 @@
+{
+  "financeur": "DPC",
+  "reference": "94632626215",
+  "labelReference": "Référence DPC",
+  "modalite": "CV",
+  "action": "FC",
+  "macaron": "CV",
+  "pastille": "CLASSE VIRTUELLE",
+  "titre": "CBCT pour chirurgiens-dentistes : maîtriser l’indication, l’analyse et la réglementation du Cone Beam",
+  "publics": "Chirurgie dentaire (omnipraticiens)",
+  "professions": [
+    "chirurgiens_dentistes"
+  ],
+  "heures": 9,
+  "jours": 2,
+  "intituleFormat": "Formation continue en classe virtuelle",
+  "descriptionFormat": "Participez à la classe virtuelle depuis n’importe quel lieu équipé d’une connexion internet.",
+  "descriptionDuree": "Formation en classe virtuelle sur deux journées",
+  "tarif": {
+    "libelle": "INDEM",
+    "centimes": 39600,
+    "texte": "Recevez jusqu’à {montant} d’indemnités",
+    "financement": "Formation éligible aux financements DPC",
+    "reserve": "(sous réserve de la disponibilité de vos droits)",
+    "emphasis": "DPC"
+  },
+  "objectifs": [
+    {
+      "texte": "Comprendre les principes, les indications et les limites du CBCT.",
+      "gras": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "texte": "Justifier le recours au Cone Beam en pratique clinique quotidienne.",
+      "gras": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "texte": "Optimiser l’acquisition et la qualité diagnostique des images 3D.",
+      "gras": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "texte": "Analyser les volumes CBCT et reconnaître les principaux artefacts.",
+      "gras": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "texte": "Utiliser le CBCT dans un cadre réglementaire, sécurisé et raisonné.",
+      "gras": [
+        [
+          0,
+          9
+        ]
+      ]
+    }
+  ],
+  "resume": [
+    {
+      "texte": "La tomographie volumique à faisceau conique, ou CBCT, représente une avancée majeure de l’imagerie dentaire en permettant des explorations tridimensionnelles précises avec une irradiation réduite par rapport au scanner. ",
+      "gras": [
+        [
+          69,
+          107
+        ]
+      ]
+    },
+    {
+      "texte": "Désormais intégrée à la dentisterie numérique, elle offre de nouvelles possibilités diagnostiques, mais son usage exige une maîtrise technique, clinique et réglementaire rigoureuse. Une indication inadaptée ou une mauvaise interprétation peut entraîner des conséquences diagnostiques, thérapeutiques et médico-légales importantes. ",
+      "gras": [
+        [
+          124,
+          180
+        ]
+      ]
+    },
+    {
+      "texte": "",
+      "gras": []
+    },
+    {
+      "texte": "Cette formation vise à aider les chirurgiens-dentistes à utiliser le CBCT de façon raisonnée, efficace et conforme aux exigences de sécurité et de qualité des soins.",
+      "gras": [
+        [
+          83,
+          114
+        ]
+      ]
+    }
+  ],
+  "photo": {
+    "source": "assets/visuels/dentiste-cv-place-2f6ccef7.png",
+    "zoom": 1,
+    "dx": -28,
+    "dy": -33,
+    "taillePlacee": true
+  },
+  "placement": {
+    "titreX": 187.547,
+    "largeurTitre": 2256,
+    "resumeX": 1073.142,
+    "decalagesPuces": [
+      -2,
+      0,
+      0,
+      1,
+      0
+    ],
+    "largeurSurlignage": 202
+  },
+  "composition": {
+    "margePublic": 85.375,
+    "espaceTitrePublic": 99.458,
+    "retraitObjectifs": 78,
+    "ecartPastille": 176.168,
+    "espaceObjectifs": 53.668,
+    "interligneObjectifs": 12,
+    "espaceResume": 59.668,
+    "cesureResume": true,
+    "cesureObjectifs": false
+  }
+}

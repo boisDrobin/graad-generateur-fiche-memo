@@ -8,7 +8,7 @@ import {copie,decoder,sauvegarde,relire} from './stockage.js';
 import {formats,sortie,telecharger} from './telecharger.js';
 
 let d,section=0,vue='editeur',result,version=0,painted=-1,modifie=false,sauvegardee=false,busy=false;
-let renduTimer,historique=[],futur=[],groupe='',dernier=0,cartes=[],tri='recent',recherche='';
+let renduTimer,historique=[],futur=[],groupe='',dernier=0,cartes=[];
 const racine=$('#formulaire'),modale=$('#dialogue'),lib=$("#liste");
 const tabIcons=['fichier','cours','euro','cible','texte','photo'];
 const set=(key,v)=>{
@@ -368,22 +368,95 @@ function choixExport(){
   dialogue('Exporter la fiche',`<div class="format-grid">${options}</div>${entree('Nom du fichier','sortie',nomExport(d),{hint:'L’extension sera ajoutée automatiquement.'})}
     <p class="aide">A4 portrait · Les PDF sont des images, le texte ne peut pas être sélectionné.</p>`,'Télécharger',()=>exporterFiche($('input[name=typeExport]:checked').value,$('#f-sortie').value),{icon:'exporter'});
 }
-function grilleFiches(){
-  const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
-  const items=cartes.filter(t=>normal([t.nom,t.titre,t.reference,t.publics,modes[t.modalite],t.action].join(' ')).includes(normal(recherche.trim())));
-  if(tri==='nom')items.sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
-  $('#nombre').textContent=items.length;
-  $('#cartes').innerHTML=items.map(t=>{
-    return `<article class="carte" data-id="${t.id}">
-      <button class="ouvrir" data-act="ouvrir">
-       <div class="miniature">${t.thumb?`<img src="${t.thumb}" alt="" loading="lazy">`:ic('fichier',64)}
-       <span class="badge">${ic('cadenas',13)} Modèle</span></div>
-       <div class="desc"><div class="meta">${modes[t.modalite]} · ${html(t.reference||'Sans référence')}</div>
-       <h3>${html(t.nom)}</h3><span class="lignes-carte">${html(t.titre||'Sans intitulé')}</span>
-       <small>${html(t.publics||'Public à préciser')}</small></div></button>
-       <div class="bas-carte">${btn('ouvrir','copie','Utiliser ce modèle','lien')}</div>
-      </article>`;
-  }).join('')||`<div class="aucun">${ic('dossier',42)}<h2>Aucun résultat</h2><p>Essayez une autre recherche.</p></div>`;
+// Les filtres et le tri portent sur des données d’affichage. L’ouverture conserve
+// l’identifiant et l’index du document source, quelle que soit sa place à l’écran.
+function galerieModeles(){
+  const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[-·]/g,' ')
+    .replace(/(\d)\s+h\b/g,'$1h').replace(/\s+/g,' ').trim();
+  const jours=n=>n+' jour'+(Number(n)>1?'s':'');
+  const heures=n=>String(n).replace('.',',')+' h';
+  const liste=cartes.map(t=>{
+    const action=t.action.replaceAll('-',' '),modalite=modes[t.modalite];
+    const specialite=t.nom.replace(/ · (?:FIF PL|EPP)$/u,'');
+    const duree=[t.jours&&jours(t.jours),heures(t.heures)].filter(Boolean).join(' · ');
+    const recherche=normal([t.nom,t.titre,t.reference,t.publics,t.financeur,modalite,t.modalite,action,actions[t.action],
+      t.msu?'MSU initiale':'',duree,t.typeTarif].join(' '));
+    return {...t,action,modalite,specialite,duree,recherche};
+  });
+  const ordre=(cles,a,b)=>{
+    const rang=x=>cles.includes(x)?cles.indexOf(x):cles.length;
+    return rang(a)-rang(b)||a.localeCompare(b,'fr');
+  };
+  const parNom=(a,b)=>a.nom.localeCompare(b.nom,'fr');
+  const parConfiguration=(a,b)=>ordre(['DPC','FIF PL'],a.financeur,b.financeur)||
+    ordre(['Classe virtuelle','E-learning','Présentiel','Mixte classe virtuelle','Mixte présentiel'],a.modalite,b.modalite)||
+    ordre(['FC','EPP AC','EPP VC','PI AC','PI VC'],a.action,b.action)||Number(a.msu)-Number(b.msu)||
+    Number(a.heures.replace(',','.'))-Number(b.heures.replace(',','.'))||parNom(a,b);
+  liste.sort(parConfiguration);
+  function filtre(cle,label,tous,format=v=>v){
+    const valeurs=[...new Set(liste.map(t=>t[cle]).filter(Boolean))];
+    if(cle==='jours'||cle==='heures')valeurs.sort((a,b)=>Number(a.replace(',','.'))-Number(b.replace(',','.')));
+    const choix=valeurs.map(v=>`<option value="${html(v)}">${html(format(v))}</option>`).join('');
+    const msu=cle==='action'&&liste.some(t=>t.msu)?'<option value="MSU">FC · MSU initiale</option>':'';
+    return `<label>${label}<select data-filtre="${cle}"><option value="">${tous}</option>${choix}${msu}</select></label>`;
+  }
+  lib.innerHTML=`<div class="collection galerie">
+    <div class="tete-galerie">
+      <div><h1>Modèles <span id="nombre" role="status"></span></h1>
+      <p>Les durées sont indicatives. Vous pouvez les modifier dans l’éditeur.</p></div>
+      <div class="outils-galerie">
+        <label>${ic('chercher')}<input type="search" id="recherche" aria-label="Rechercher un modèle" placeholder="Spécialité, titre, public, référence…"></label>
+        <label>${ic('tri')}<select id="tri" aria-label="Trier les modèles"><option value="recent">Par configuration</option>
+          <option value="nom">Spécialité de A à Z</option></select></label>
+      </div>
+    </div>
+    <div class="filtres-modeles" role="group" aria-label="Filtrer les modèles">
+      ${filtre('financeur','Financement','Tous')}
+      ${filtre('modalite','Modalité','Toutes')}
+      ${filtre('action','Type d’action','Tous')}
+      ${filtre('jours','Journées','Toutes',jours)}
+      ${filtre('heures','Durée indicative','Toutes',heures)}
+      ${filtre('typeTarif','Bloc financier','Tous')}
+      <button type="button" class="lien" id="effacer-filtres">${ic('reset')}Réinitialiser</button>
+    </div>
+    <div id="cartes"></div></div>`;
+  function carte(t){
+    const description=[t.titre,t.publics,t.reference].join(' · ');
+    return `<article class="carte" data-id="${html(t.id)}">
+      <button type="button" class="ouvrir" data-act="ouvrir" title="${html(description)}">
+        <span class="miniature"><img src="${html(t.thumb)}" alt="" loading="lazy"></span>
+        <span class="detail-modele">
+          <span class="ligne"><span class="financeur-modele">${ic('cadenas',14)}${html(t.financeur)}</span>
+            <span class="bloc-modele${t.typeTarif==='COÛT'?' cout':''}">${html(t.typeTarif)}</span></span>
+          <strong class="modalite-modele">${html(t.modalite)}</strong>
+          <span class="action-modele"><b>${html(t.action)}</b>${t.msu?'<span>MSU initiale</span>':''}</span>
+          <span class="duree-modele">${ic('horloge',15)}${html(t.duree)}</span>
+          <span class="specialite-modele">${html(t.specialite)}</span>
+          <span class="choix-modele">${ic('copie',15)}Utiliser ce modèle${ic('suivant',15)}</span>
+        </span>
+      </button></article>`;
+  }
+  const filtres=$$('[data-filtre]',lib),champ=$('#recherche'),ordreTri=$('#tri'),reset=$('#effacer-filtres');
+  function afficher(){
+    const mots=normal(champ.value).split(' ');
+    const actifs=filtres.filter(f=>f.value);
+    // Un sigle doit être un mot entier. Par exemple, « PI » est aussi contenu dans « thérapie ».
+    const items=liste.filter(t=>mots.every(m=>/^(?:fc|pi|epp|ac|vc|msu|el|cv|dpc|\d+h)$/.test(m)
+      ?t.recherche.split(' ').includes(m):t.recherche.includes(m))&&
+      actifs.every(f=>f.value==='MSU'?t.msu:t[f.dataset.filtre]===f.value));
+    if(ordreTri.value==='nom')items.sort(parNom);
+    $('#nombre').textContent=items.length;
+    reset.disabled=!champ.value&&!actifs.length;
+    $('#cartes').innerHTML=items.map(carte).join('')||
+      `<div class="aucun">${ic('chercher',32)}<h2>Aucun modèle trouvé</h2><p>Modifiez votre recherche ou réinitialisez les filtres.</p></div>`;
+  }
+  champ.oninput=afficher;
+  for(const select of [...filtres,ordreTri])select.onchange=afficher;
+  reset.onclick=()=>{
+    for(const f of filtres)f.value='';
+    champ.value='';afficher();champ.focus();
+  };
+  afficher();lib.scrollTop=0;
 }
 async function aller(dest){
   if(vue===dest&&dest==='editeur')return;
@@ -392,17 +465,7 @@ async function aller(dest){
   if(model)cartes=index.map((m,i)=>({...modele(i),id:m.id,index:i,thumb:'application/donnees/'+m.id+'.webp'}));
   vue=dest;barre();lib.hidden=dest==='editeur';$('#editeur').hidden=!lib.hidden;
   if(lib.hidden)return;
-  recherche='';tri='recent';
-  lib.innerHTML=`<div class="collection"><div class="ligne"><div><h1>Modèles <span id="nombre"></span></h1>
-   <p>Choisissez un modèle pour créer une copie modifiable.</p></div>
-   <div class="ligne"></div></div>
-   <div class="ligne filtre"><label>${ic('chercher')}<input type="search" id="recherche" aria-label="Rechercher" placeholder="Rechercher un titre, un public, une référence…"></label>
-   <select id="tri" aria-label="Trier les fiches"><option value="recent">Ordre des modèles</option>
-   <option value="nom">Nom de A à Z</option></select></div>
-   <div id="cartes"></div></div>`;
-  grilleFiches();lib.scrollTop=0;
-  $('#recherche').oninput=e=>{recherche=e.target.value;grilleFiches();};
-  $('#tri').onchange=e=>{tri=e.target.value;grilleFiches();};
+  galerieModeles();
 }
 function carteAction(act,id){
   const row=cartes.find(t=>t.id===id);

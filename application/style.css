@@ -200,6 +200,74 @@ button.rouge,button.rouge:hover:not(:disabled){background:#ac3935;color:white}
 .aucun{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--mid)}
 .aucun h2{color:var(--ink);margin:16px 0}
 .aucun button{margin-top:12px}
+/* Galerie des modèles. Les miniatures conservent leurs proportions A4. */
+.galerie{width:min(1520px,93%);margin:clamp(22px,3.8vh,44px) auto 28px}
+.tete-galerie,.outils-galerie,.financeur-modele,.action-modele,.duree-modele,.choix-modele{display:flex;align-items:center}
+.tete-galerie{justify-content:space-between;gap:18px;flex-wrap:wrap}
+.tete-galerie p{margin:5px 0 0;color:#52686a}
+.outils-galerie{gap:12px}
+.outils-galerie label{position:relative;display:flex;align-items:center}
+.outils-galerie label:first-child{width:clamp(300px,26vw,420px)}
+.outils-galerie svg{position:absolute;left:13px;pointer-events:none;color:#577270}
+.outils-galerie #tri{padding-left:39px;font-size:13px}
+.filtres-modeles{display:grid;grid-template-columns:1fr 1.4fr 1.12fr .88fr 1fr 1fr auto;align-items:end;gap:14px;margin:26px 0}
+.filtres-modeles label{font-size:13px;color:#40595a;font-weight:600;min-width:0}
+.filtres-modeles select{margin-top:5px;font-weight:400;font-size:14px;color:var(--ink);display:block}
+.filtres-modeles select:has(option:not([value=""]):checked){background-color:#e8f4f0;border-color:#72a89c;color:#07584e;font-weight:600}
+.filtres-modeles button{min-height:42px}
+.filtres-modeles button:disabled{opacity:1;color:#778888}
+.galerie #cartes{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.galerie .carte:focus-within{outline:3px solid #269c8c65;outline-offset:2px}
+.galerie .ouvrir,.galerie .ouvrir:hover:not(:disabled){display:grid;grid-template-columns:40% minmax(0,1fr);align-items:stretch;gap:0;outline:none;color:var(--ink);font-weight:400}
+.galerie .miniature{height:auto;min-width:0;padding:16px;background:#e6eeec;border-right:1px solid #e1e9e7}
+.galerie .miniature img{display:block;width:100%;height:auto;aspect-ratio:2480/3508;object-fit:contain;box-shadow:0 2px 4px #14363216,0 6px 16px #1436320d}
+.detail-modele{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:20px 21px 0}
+.financeur-modele{gap:6px;letter-spacing:.045em;font-size:14px;color:#385550;font-weight:700}
+.bloc-modele{font-size:12px;font-weight:700;line-height:1.35;letter-spacing:.055em;text-align:center;min-width:72px;padding:5px 9px;border-radius:6px;background:var(--teal);color:white}
+.bloc-modele.cout{background:#866324}
+.modalite-modele{margin:16px 0 8px;font:600 19px/1.26 Montserrat,"Segoe UI",sans-serif;letter-spacing:-.03em}
+.action-modele{gap:7px;flex-wrap:wrap;color:#175d55;font-size:13px;font-weight:600}
+.action-modele b,.action-modele span{padding:3px 9px;border-radius:5px;background:#e6f3ef}
+.action-modele span{color:#785921;background:#f8f1e2}
+.duree-modele{gap:7px;margin:15px 0 3px;font-weight:600}
+.duree-modele svg{color:#597673}
+.specialite-modele{font-size:14px;color:#546a6b;margin-bottom:16px;overflow-wrap:anywhere}
+.choix-modele{margin-top:auto;gap:7px;font-size:14px;font-weight:600;min-height:50px;border-top:1px solid #e4ebe9;color:var(--teal)}
+.choix-modele svg:last-child{margin-left:auto}
+.galerie .ouvrir:hover .choix-modele{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1450px),(max-height:840px){
+  .galerie{margin:20px auto}
+  .galerie #cartes{gap:16px}
+  .filtres-modeles{gap:11px;margin:16px 0 20px}
+  .detail-modele{padding:15px 17px 0}
+  .modalite-modele{font-size:18px;margin:11px 0 7px}
+  .duree-modele{margin-top:11px}
+  .specialite-modele{margin-bottom:10px}
+  .choix-modele{min-height:43px;font-size:13px}
+  .galerie .miniature img{max-width:145px}
+}
+@media(max-width:1210px){
+  .galerie #cartes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .galerie .miniature img{max-width:149px}
+  .filtres-modeles{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+  .filtres-modeles button{grid-area:1/4/3/5;align-self:center}
+}
+@media(max-width:850px){
+  .galerie #cartes{grid-template-columns:minmax(0,1fr)}
+  .galerie{max-width:650px}
+  .outils-galerie{width:100%;flex-wrap:wrap}
+  .outils-galerie label:first-child{flex:1 1 270px;min-width:0}
+  .filtres-modeles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filtres-modeles button{grid-area:auto;min-height:30px;justify-self:start}
+}
+@media(max-width:470px){
+  .galerie .miniature{padding:8px}
+  .detail-modele{padding:12px 10px 0}
+  .financeur-modele{font-size:12px;gap:3px}
+  .bloc-modele{min-width:60px;font-size:11px;padding:4px 6px}
+  .modalite-modele{font-size:16px}
+  .choix-modele{font-size:12px;gap:4px}
+}
 #menu{position:fixed;z-index:15;border-radius:11px;background:white;border:1px solid var(--stroke);box-shadow:0 9px 36px #17272922;padding:6px;min-width:200px}
 #menu button{width:100%;justify-content:flex-start;font-weight:500;gap:11px;padding-inline:10px;font-size:13px}
 #menu .supprimer{color:var(--rouge)}

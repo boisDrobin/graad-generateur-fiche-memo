@@ -86,8 +86,6 @@ export function suggestions(d){
 }
 export function modele(i){
   const src=structuredClone(sources[i]),{id,nom}=index[i],pieces=id.split('_');
-  if(id==='KINE_CV_FC_7H_9b616_GON'&&C.financeurs['FIF PL']?.dataset.origine==='temoin')
-    src.tarif={"libelle": "COÛT", "centimes": null, "texte": "Formation prise en charge à 100 %", "financement": "Formation éligible aux financements FIF PL", "reserve": "(sous réserve de la disponibilité de vos droits)", "emphasis": "FIF PL", "gras": [[10, 33]]};
   const d={...vierge(),modele:id,nom,titre:src.titre,publics:src.publics,financeur:src.financeur,reference:src.reference,
     heures:String(src.heures),jours:String(src.jours??''),annee:'2026',msu:pieces[0]==='MIXTE',professions:[pieces[0]==='KINE'?'masseurs_kinesitherapeutes':'medecins'],
     sigle:pieces[0],numeroCourt:pieces[4],code:pieces[5]||'',action:src.action==='PI'?'PI-AC':src.action,modalite:src.modalite,

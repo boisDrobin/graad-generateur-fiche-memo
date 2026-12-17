@@ -26,7 +26,6 @@ async function decoder(cible,fichier){
   try{
     image.src=url;
     await image.decode();
-    if(connu===cible)image.dataset.origine='temoin';
     return {image,png,original:connu===cible};
   }catch{throw Error('Image illisible. Choisissez un autre PNG.');}
   finally{URL.revokeObjectURL(url);}
@@ -82,7 +81,7 @@ export function gererCoin(actualiser){
   dialogue('Gestion des logos',`<p>Le financeur sélectionné détermine le logo affiché sur la fiche et dans les exports.</p>
     <div class="logo-grille">${logos.map(carte).join('')}</div>
     <p class="logo-info">${ic('cadenas',16)}<span>Choisissez les PNG du dossier <b>Logos à importer</b>. Ils restent dans ce profil de navigateur, y compris après les mises à jour du site.</span></p>
-    <p class="aide" id="logo-usage" hidden>Le PNG FIF PL d’origine rétablit la mention historique « prise en charge à 100 % » sur les nouvelles copies du modèle Kinésithérapie FIF PL. Usage interne uniquement. Vérifiez vos droits avant diffusion.</p>`,
+    <p class="aide" id="logo-usage" hidden>Réservez le logo FIF PL à un usage interne. Son import ne modifie pas les mentions de financement.</p>`,
     'Enregistrer',async()=>{
       if(!modifications.size)return false;
       await stockage(modifications);
@@ -114,7 +113,7 @@ export function gererCoin(actualiser){
         (modifie?'À enregistrer':'Enregistré')+' · '+(val.original?'Original':'550 × 440 px'):
         modifie?'Suppression à confirmer':'PNG · 550 × 440 px';
     }
-    $('#logo-usage',modale).hidden=!valeur('fif')?.original;
+    $('#logo-usage',modale).hidden=!valeur('fif');
     valider.disabled=!modifications.size||enCours.size>0;
     valider.textContent=[...modifications.values()].includes(null)?'Confirmer les changements':'Enregistrer';
   }

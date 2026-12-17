@@ -17,7 +17,7 @@ L’onglet Bibliothèque est masqué. La sauvegarde automatique reste active. Po
 ## Ressources
 
 - La charte, les illustrations et les modèles sont fournis pour cette application. Leur publication ne vaut pas licence générale de réutilisation.
-- Les logos des financeurs restent sur le poste. Utilisez **… → Gestion des logos** pour importer les deux PNG de placement de 550 × 440 px et enregistrer les aperçus. Ils s’appliquent automatiquement selon le financeur. Le logo FIF PL d’origine rétablit les mentions historiques sur les nouvelles copies de son modèle interne. Vérifiez le financement et les [consignes de communication du FIF PL](https://fifpl.fr/organismes-de-formation/foire-aux-questions-faq/) avant toute diffusion.
+- Les logos des financeurs restent sur le poste. Utilisez **… → Gestion des logos** pour importer les deux PNG de placement de 550 × 440 px et enregistrer les aperçus. Ils s’appliquent automatiquement selon le financeur et ne changent aucune mention financière. Réservez le logo FIF PL à un usage interne. Vérifiez les [consignes de communication du FIF PL](https://fifpl.fr/organismes-de-formation/foire-aux-questions-faq/) avant toute diffusion.
 - Montserrat 7.200 est fournie avec la [licence SIL OFL 1.1](assets/fonts/montserrat-7.200/OFL.txt). Les mentions et la licence MIT des [motifs de césure français](moteur/dictionnaire/hyph-fr.tex) sont conservées. Aucune police Georgia n’est distribuée.
 
 ## Maintenance

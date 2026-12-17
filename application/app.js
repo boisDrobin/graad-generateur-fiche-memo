@@ -22,9 +22,10 @@ const set=(key,v)=>{
 const stocker=id=>{
   try{if(id)localStorage.setItem('graad-memo-v1-derniere',id);else localStorage.removeItem('graad-memo-v1-derniere');}catch{}
 };
+const afficherBibliotheque=false;
 function barre(){
   $('#barre').innerHTML=`<div class="marque"><img src="assets/logos/graad-sante-place-d7e169a4.png" alt="GRAAD Santé"><span>Fiches mémo</span></div>
-    <nav aria-label="Navigation principale">${[['editeur','editer','Éditeur'],['bibliotheque','dossier','Bibliothèque'],['modeles','grille','Modèles']].map(([key,i,texte])=>btn(key,i,texte,vue===key?'actif':'','',vue===key?'aria-current="page"':'')).join('')}</nav>
+    <nav aria-label="Navigation principale">${[['editeur','editer','Éditeur'],['bibliotheque','dossier','Bibliothèque'],['modeles','grille','Modèles']].filter(([key])=>afficherBibliotheque||key!=='bibliotheque').map(([key,i,texte])=>btn(key,i,texte,vue===key?'actif':'','',vue===key?'aria-current="page"':'')).join('')}</nav>
     <div class="ligne actions">${btn('aide','aide','','','Aide et raccourcis')}<span class="trait"></span>${btn('nouvelle','plus','Nouvelle fiche','secondaire')}
     ${vue==='editeur'?`<div class="split">${btn('exporter','exporter','Exporter','primaire','Exporter en PDF 150 ppp','id="exporter"')+btn('exports','descendant','','primaire','Formats et nom du fichier')}</div>`:''}</div>`;
   validite();
@@ -221,7 +222,7 @@ async function renommer(){
 function optionsFiche(){
   return btn('renommer','editer','Renommer')+btn('enregistrer','sauver','Enregistrer maintenant')+btn('dupliquer','copie','Dupliquer')+
     btn('portable','exporter','Sauvegarde portable')+btn('restaurer','importer','Restaurer une sauvegarde')+'<hr>'+
-    btn('coin','photo','Logo ODPC')+btn('reset','reset','Revenir au modèle initial')+(uid?btn('supprimer','supprimer','Supprimer la fiche','supprimer'):'');
+    btn('coin','photo','Gestion des logos')+btn('reset','reset','Revenir au modèle initial')+(uid?btn('supprimer','supprimer','Supprimer la fiche','supprimer'):'');
 }
 function etatDetail(){
   const p=result?.problemes;
@@ -428,7 +429,8 @@ async function supprimer(id,nom,revision){
     await sauver();
     await inscrire([{id,rev:id===uid?rev:revision,supprimer:true}]);
     if(id===uid)await charger(modele(0));
-    await aller('bibliotheque');message('Fiche supprimée');
+    if(afficherBibliotheque||vue==='bibliotheque')await aller('bibliotheque');
+    message('Fiche supprimée');
   });
 }
 async function carteAction(act,id,btnEl){
@@ -464,7 +466,7 @@ function aide(){
   dialogue('Utiliser les fiches mémo',`<p>Commencez par un modèle ou une fiche vierge. Les modifications créent une copie dans la bibliothèque de ce navigateur.</p>
     <p>Le bouton Exporter lance le PDF commercial. Sa flèche propose la HD, le PNG, le ZIP et le nom du fichier. Cliquez sur l’état de l’aperçu pour retrouver les points à corriger.</p>
     <div class="raccourcis">${[['Ctrl+S','Enregistrer'],['Ctrl+Z / Ctrl+Y','Annuler / Rétablir'],['Ctrl+B','Mettre en gras'],['Ctrl+V','Coller une image dans Photo'],['Échap','Quitter le plein écran']].map(([k,t])=>`<p class="ligne"><kbd>${k}</kbd>${t}</p>`).join('')}</div>
-    ${note('La suppression des données du navigateur peut effacer les fiches. Utilisez régulièrement « Tout sauvegarder » dans la bibliothèque.')}
+    ${note('La suppression des données du navigateur peut effacer les fiches. Utilisez régulièrement « Sauvegarde portable » dans le menu …')}
     <div class="ligne"><a href="application/guide.html" target="_blank" rel="noopener">Guide utilisateur</a>${btn('prompt','copie','Copier le prompt ChatGPT','lien')}</div>`);
 }
 async function promptChat(){

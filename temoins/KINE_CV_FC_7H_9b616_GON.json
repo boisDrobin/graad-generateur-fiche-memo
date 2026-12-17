@@ -16,11 +16,16 @@
   "tarif": {
     "libelle": "COÛT",
     "centimes": null,
-    "texte": "Frais pédagogiques",
-    "financement": "Formation susceptible d’être prise en charge",
-    "reserve": "par le FIF PL",
-    "emphasis": "",
-    "gras": []
+    "texte": "Formation prise en charge à 100 %",
+    "financement": "Formation éligible aux financements FIF PL",
+    "reserve": "(sous réserve de la disponibilité de vos droits)",
+    "emphasis": "FIF PL",
+    "gras": [
+      [
+        10,
+        33
+      ]
+    ]
   },
   "objectifs": [
     {

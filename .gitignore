@@ -40,6 +40,7 @@
 !/application/donnees/MIXTE_CV_FC_16H_003_XXX.webp
 !/application/donnees/PEDIATRE_CV_EPP_7H_190_EAP.webp
 !/application/donnees/DENTISTE_CV_FC_9H_215_CBE.webp
+!/application/donnees/IDE_CV_FC_12H_220d7_ACD.webp
 !/moteur/charte.js
 !/moteur/export.js
 !/moteur/rendu.js
@@ -55,6 +56,7 @@
 !/temoins/MIXTE_CV_FC_16H_003_XXX.json
 !/temoins/PEDIATRE_CV_EPP_7H_190_EAP.json
 !/temoins/DENTISTE_CV_FC_9H_215_CBE.json
+!/temoins/IDE_CV_FC_12H_220d7_ACD.json
 !/assets/backgrounds/fond-commun.png
 !/assets/decorations/masque-image-place-c12448af.png
 !/assets/decorations/pastille-place-556d26db.png
@@ -81,3 +83,4 @@
 !/assets/visuels/mixte-cv-place-0feb370e.png
 !/assets/visuels/pediatre-cv-place-edfcf565.png
 !/assets/visuels/dentiste-cv-place-2f6ccef7.png
+!/assets/visuels/ide-cv-place-2c328628.png

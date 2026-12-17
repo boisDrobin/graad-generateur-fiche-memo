@@ -1,0 +1,144 @@
+{
+  "financeur": "FIF PL",
+  "reference": "S0520260720024",
+  "labelReference": "Référence NACPRO",
+  "modalite": "CV",
+  "action": "FC",
+  "macaron": "CV",
+  "pastille": "CLASSE VIRTUELLE",
+  "titre": "Annonce et certificat de décès par les infirmiers",
+  "publics": "Paramédicaux - Infirmier Diplômé d'Etat",
+  "professions": [
+    "infirmiers"
+  ],
+  "heures": 12,
+  "jours": 2,
+  "intituleFormat": "Formation continue en classe virtuelle",
+  "descriptionFormat": "Participez à la classe virtuelle depuis n’importe quel lieu équipé d’une connexion internet.",
+  "descriptionDuree": "Formation en classe virtuelle sur deux journées.",
+  "tarif": {
+    "libelle": "COÛT",
+    "centimes": null,
+    "texte": "Formation prise en charge à 100 %",
+    "financement": "Formation éligible aux financements FIF PL",
+    "reserve": "(sous réserve de la disponibilité de vos droits)",
+    "emphasis": "FIF PL",
+    "gras": [
+      [
+        10,
+        33
+      ]
+    ]
+  },
+  "objectifs": [
+    {
+      "texte": "Connaître le cadre réglementaire du certificat de décès par l’IDE.",
+      "gras": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "texte": "Constater un décès et réaliser l’examen clinique du corps.",
+      "gras": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "texte": "Identifier les situations particulières et les obstacles médico-légaux.",
+      "gras": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "texte": "Remplir les volets médical et administratif du certificat de décès.",
+      "gras": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "texte": "Accompagner les proches avec une posture professionnelle et humaine.",
+      "gras": [
+        [
+          0,
+          11
+        ]
+      ]
+    }
+  ],
+  "resume": [
+    {
+      "texte": "Depuis le décret du 22 avril 2025, les infirmiers diplômés d’État répondant aux conditions réglementaires peuvent être habilités à établir des certificats de décès chez l’adulte, hors situations particulières. ",
+      "gras": [
+        [
+          119,
+          163
+        ]
+      ]
+    },
+    {
+      "texte": "",
+      "gras": []
+    },
+    {
+      "texte": "Cette évolution nécessite une maîtrise rigoureuse du cadre légal, du constat du décès, de l’examen clinique du corps, de la rédaction du certificat et de la transmission des données. ",
+      "gras": [
+        [
+          0,
+          49
+        ]
+      ]
+    },
+    {
+      "texte": "",
+      "gras": []
+    },
+    {
+      "texte": "Cette formation vise à sécuriser la pratique infirmière, à garantir la qualité des informations de santé publique et à accompagner les familles avec professionnalisme, humanité et respect du défunt.",
+      "gras": []
+    }
+  ],
+  "photo": {
+    "source": "assets/visuels/ide-cv-place-2c328628.png",
+    "zoom": 1,
+    "dx": -5,
+    "dy": -10,
+    "taillePlacee": true
+  },
+  "placement": {
+    "titreX": 187.547,
+    "largeurTitre": 1877,
+    "resumeX": 1073.142,
+    "espaceMiniResume": 0.8,
+    "decalagesPuces": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cesureInterneObjectifs": true
+  },
+  "composition": {
+    "margePublic": 85.375,
+    "espaceTitrePublic": 105.458,
+    "retraitObjectifs": 78,
+    "ecartPastille": 176.168,
+    "espaceObjectifs": 65.668,
+    "interligneObjectifs": 12,
+    "espaceResume": 59.668,
+    "cesureResume": false,
+    "cesureObjectifs": true
+  }
+}

@@ -173,7 +173,10 @@ export function typographie(ctx, options={}){
         const fits=!finCourte && used+width+spaces*space*min<=limit;
         if(!fits){
           const candidates=word.cuts.filter(c=>c.end!==exclue && c.end>a && c.end<word.end && (!c.tiret||consecutives<param.maxCesures));
-          for(const cut of candidates.sort((a,b)=>b.end-a.end)){
+          // Pour les composés, certains originaux privilégient une césure syllabique
+          // au trait d’union lexical. Seules les coupures déjà autorisées sont proposées.
+          candidates.sort((a,b)=>(p.cesureInterne && a.tiret!==b.tiret ? Number(b.tiret)-Number(a.tiret) : b.end-a.end));
+          for(const cut of candidates){
             const partial=compute(cut.end,cut.tiret);
             const sum=used+partial.reduce((t,q)=>t+q.w,0);
             // Une ligne déjà ample convient mieux qu'une césure très serrée.

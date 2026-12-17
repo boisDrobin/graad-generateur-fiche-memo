@@ -2,7 +2,7 @@
 
 [Ouvrir l’éditeur](https://boisdrobin.github.io/graad-generateur-fiche-memo/) · [Guide utilisateur](https://boisdrobin.github.io/graad-generateur-fiche-memo/application/guide.html)
 
-Choisissez une fiche vierge ou l’un des huit modèles. Les logos ODPC et FIF PL sont intégrés aux ressources du site. Le financeur sélectionne le bon logo dans l’aperçu et les exports, dès la première ouverture et en navigation privée.
+Choisissez une fiche vierge ou l’un des neuf modèles. Les logos ODPC et FIF PL sont intégrés aux ressources du site. Le financeur sélectionne le bon logo dans l’aperçu et les exports, dès la première ouverture et en navigation privée.
 
 ## Sauvegarder et reprendre
 
@@ -22,4 +22,4 @@ Les illustrations, les modèles et les logos sont fournis pour cette application
 
 ## Maintenance
 
-Ce dépôt contient la distribution statique validée, publiée par GitHub Pages depuis la racine de `main`. Générer les mises à jour dans le projet de travail, vérifier les ressources et les huit rendus, puis contrôler les fichiers effectivement servis après publication. Garder les documents de création, sauvegardes et outils de validation hors du dépôt.
+Ce dépôt contient la distribution statique validée, publiée par GitHub Pages depuis la racine de `main`. Générer les mises à jour dans le projet de travail, vérifier les ressources et les neuf rendus, puis contrôler les fichiers effectivement servis après publication. Garder les documents de création, sauvegardes et outils de validation hors du dépôt.

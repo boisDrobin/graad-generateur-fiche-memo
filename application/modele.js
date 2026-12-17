@@ -124,7 +124,13 @@ export function pourRendu(d,image){
   }
   const tarif={libelle:d.typeTarif,centimes:montant,texte:indem?(montant==null?'':d.phrase):d.cout,
     financement:a.financement,reserve:a.reserve,emphasis:a.emphasis,gras:indem?[]:d.grasCout};
-  return {...d,...a,placement,macaron:badges[a.macaron]?a.macaron:'CV',tarif,photo:{...d.photo,source:image},objectifs:d.objectifs.filter(p=>p.texte.trim())};
+  const objectifs=d.objectifs.filter(p=>p.texte.trim()).map(p=>{
+    // La préférence de césure du document cesse de s’appliquer à tout objectif modifié.
+    if(placement?.cesureInterneObjectifs&&source.objectifs.some(o=>o.texte===p.texte&&JSON.stringify(o.gras)===JSON.stringify(p.gras)))
+      return {...p,cesureInterne:true};
+    return p;
+  });
+  return {...d,...a,placement,macaron:badges[a.macaron]?a.macaron:'CV',tarif,photo:{...d.photo,source:image},objectifs};
 }
 export const parZone={reference:0,publics:0,titre:0,pastille:1,duree:1,format:1,tarif:2,objectifs:3,resume:4,inscriptions:0,mentions:0,objectifsTitre:3,resumeTitre:4};
 export const zones={reference:'Référence',titre:'Titre',publics:'Public cible',pastille:'Titre et public',duree:'Durée',format:'Format',tarif:'Financement',objectifs:'Objectifs',resume:'Résumé',inscriptions:'Inscriptions',mentions:'Pied de page',objectifsTitre:'Titre des objectifs',resumeTitre:'Titre du résumé'};

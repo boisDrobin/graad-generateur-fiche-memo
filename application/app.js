@@ -26,7 +26,7 @@ function barre(){
   validite();
 }
 function entete(){
-  document.title='Fiches mémo · GRAAD Santé';
+  document.title='Fiches mémo · '+d.organisme;
   $('#fiche').innerHTML=`<div class="identite"><div class="nom">${btn('renommer','',`<span>${html(nomFiche(d))}</span>${ic('editer',15)}`,'','Renommer la fiche')}</div>
     <button id="sauvegarde" data-act="enregistrer"></button></div>
     <div class="ligne outils">${btn('undo','annuler','','','Annuler (Ctrl+Z)')}${btn('redo','retablir','','','Rétablir (Ctrl+Y)')}
@@ -140,7 +140,7 @@ function majChamps(){
     const size=typeof d[z]==='string'?compter(d[z]):total(d[z]);
     el.textContent=size+' car.';
     if(!result||version!==painted)continue;
-    const m=mesure(result.journal,z);
+    const m=mesure(result.journal,z,d);
     el.textContent+=` · ${m.n} ligne${m.n>1?'s':''}`;
     const j=$('#j-'+z);
     if(!j)continue;
@@ -246,7 +246,7 @@ function etatDetail(){
   const p=result?.problemes;
   dialogue(p?.length?'Points à corriger':'État de la fiche',p?.length?listeErreurs(p):!result?note($('#erreurRendu').textContent||'Composition en cours…','danger'):
     `<p>Aucun débordement. Les cinq polices sont chargées.</p>${['titre','publics','objectifs','resume'].map((k,i)=>{
-      const m=mesure(result.journal,k);return `<p class="ligne"><b>${['Titre','Public','Objectifs','Résumé'][i]}</b><span>${m.n} ligne(s) · ${m.libre} px libres</span></p>`;
+      const m=mesure(result.journal,k,d);return `<p class="ligne"><b>${['Titre','Public','Objectifs','Résumé'][i]}</b><span>${m.n} ligne(s) · ${m.libre} px libres</span></p>`;
     }).join('')}${note('Titre et public partagent la hauteur de l’en-tête. Les conditions de financement sont à vérifier séparément.')}`);
 }
 function brancherPhoto(){
@@ -371,31 +371,29 @@ function choixExport(){
 // Les filtres et le tri portent sur des données d’affichage. L’ouverture conserve
 // l’identifiant et l’index du document source, quelle que soit sa place à l’écran.
 function galerieModeles(){
-  const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[-·]/g,' ')
-    .replace(/(\d)\s+h\b/g,'$1h').replace(/\s+/g,' ').trim();
   const jours=n=>n+' jour'+(Number(n)>1?'s':'');
   const heures=n=>String(n).replace('.',',')+' h';
   const liste=cartes.map(t=>{
     const action=t.action.replaceAll('-',' '),modalite=modes[t.modalite];
     const specialite=index[t.index].generique?'Modèle générique':t.nom.replace(/ · (?:FIF PL|EPP)$/u,'');
     const duree=[t.jours&&jours(t.jours),heures(t.heures)].filter(Boolean).join(' · ');
-    const recherche=normal([t.nom,t.titre,t.reference,t.publics,t.financeur,modalite,t.modalite,action,actions[t.action],
-      t.msu?'MSU initiale':'',duree,t.typeTarif].join(' '));
-    return {...t,action,modalite,specialite,duree,recherche};
+    return {...t,action,modalite,specialite,duree};
   });
   const ordre=(cles,a,b)=>{
     const rang=x=>cles.includes(x)?cles.indexOf(x):cles.length;
     return rang(a)-rang(b)||a.localeCompare(b,'fr');
   };
   const parNom=(a,b)=>a.nom.localeCompare(b.nom,'fr');
-  const parConfiguration=(a,b)=>ordre(['DPC','FIF PL'],a.financeur,b.financeur)||
+  const parConfiguration=(a,b)=>ordre(['GRAAD Santé','AFMC'],a.organisme,b.organisme)||
+    ordre(['DPC','FIF PL'],a.financeur,b.financeur)||
     ordre(['Classe virtuelle','E-learning','Présentiel','Mixte classe virtuelle','Mixte présentiel'],a.modalite,b.modalite)||
     ordre(['FC','EPP AC','EPP VC','PI AC','PI VC'],a.action,b.action)||Number(a.msu)-Number(b.msu)||
-    Number(a.heures.replace(',','.'))-Number(b.heures.replace(',','.'))||parNom(a,b);
+    Number(a.heures.replace(',','.'))-Number(b.heures.replace(',','.'))||
+    (a.organisme==='AFMC'?a.index-b.index:parNom(a,b));
   liste.sort(parConfiguration);
   function filtre(cle,label,tous,format=v=>v){
     const valeurs=[...new Set(liste.map(t=>t[cle]).filter(Boolean))];
-    if(cle==='jours'||cle==='heures')valeurs.sort((a,b)=>Number(a.replace(',','.'))-Number(b.replace(',','.')));
+    if(cle==='jours')valeurs.sort((a,b)=>Number(a.replace(',','.'))-Number(b.replace(',','.')));
     const choix=valeurs.map(v=>`<option value="${html(v)}">${html(format(v))}</option>`).join('');
     const msu=cle==='action'&&liste.some(t=>t.msu)?'<option value="MSU">FC · MSU initiale</option>':'';
     return `<label>${label}<select data-filtre="${cle}"><option value="">${tous}</option>${choix}${msu}</select></label>`;
@@ -404,28 +402,24 @@ function galerieModeles(){
     <div class="tete-galerie">
       <div><h1>Modèles <span id="nombre" role="status"></span></h1>
       <p>Les durées sont indicatives. Vous pouvez les modifier dans l’éditeur.</p></div>
-      <div class="outils-galerie">
-        <label>${ic('chercher')}<input type="search" id="recherche" aria-label="Rechercher un modèle" placeholder="Spécialité, titre, public, référence…"></label>
-        <label>${ic('tri')}<select id="tri" aria-label="Trier les modèles"><option value="recent">Par configuration</option>
-          <option value="nom">Spécialité de A à Z</option></select></label>
-      </div>
     </div>
     <div class="filtres-modeles" role="group" aria-label="Filtrer les modèles">
+      ${filtre('organisme','Organisme','Tous')}
       ${filtre('financeur','Financement','Tous')}
       ${filtre('modalite','Modalité','Toutes')}
       ${filtre('action','Type d’action','Tous')}
       ${filtre('jours','Journées','Toutes',jours)}
-      ${filtre('heures','Durée indicative','Toutes',heures)}
       ${filtre('typeTarif','Bloc financier','Tous')}
       <button type="button" class="lien" id="effacer-filtres">${ic('reset')}Réinitialiser</button>
     </div>
     <div id="cartes"></div></div>`;
   function carte(t){
-    const description=[t.titre,t.publics,t.reference].join(' · ');
+    const description=[t.organisme,t.titre,t.publics,t.reference].join(' · ');
     return `<article class="carte" data-id="${html(t.id)}">
       <button type="button" class="ouvrir" data-act="ouvrir" title="${html(description)}">
         <span class="miniature"><img src="${html(t.thumb)}" alt="" loading="lazy"></span>
         <span class="detail-modele">
+          <span class="organisme-modele" data-organisme="${html(t.organisme)}">${html(t.organisme)}</span>
           <span class="ligne"><span class="financeur-modele">${ic('cadenas',14)}${html(t.financeur)}</span>
             <span class="bloc-modele${t.typeTarif==='COÛT'?' cout':''}">${html(t.typeTarif)}</span></span>
           <strong class="modalite-modele">${html(t.modalite)}</strong>
@@ -436,30 +430,24 @@ function galerieModeles(){
         </span>
       </button></article>`;
   }
-  const filtres=$$('[data-filtre]',lib),champ=$('#recherche'),ordreTri=$('#tri'),reset=$('#effacer-filtres');
+  const filtres=$$('[data-filtre]',lib),reset=$('#effacer-filtres');
   function afficher(){
-    const mots=normal(champ.value).split(' ');
     const actifs=filtres.filter(f=>f.value);
-    // Un sigle doit être un mot entier. Par exemple, « PI » est aussi contenu dans « thérapie ».
-    const items=liste.filter(t=>mots.every(m=>/^(?:fc|pi|epp|ac|vc|msu|el|cv|dpc|\d+h)$/.test(m)
-      ?t.recherche.split(' ').includes(m):t.recherche.includes(m))&&
-      actifs.every(f=>f.value==='MSU'?t.msu:t[f.dataset.filtre]===f.value));
-    if(ordreTri.value==='nom')items.sort(parNom);
+    const items=liste.filter(t=>actifs.every(f=>f.value==='MSU'?t.msu:t[f.dataset.filtre]===f.value));
     $('#nombre').textContent=items.length;
-    reset.disabled=!champ.value&&!actifs.length;
+    reset.disabled=!actifs.length;
     $('#cartes').innerHTML=items.map(carte).join('')||
-      `<div class="aucun">${ic('chercher',32)}<h2>Aucun modèle trouvé</h2><p>Modifiez votre recherche ou réinitialisez les filtres.</p></div>`;
+      `<div class="aucun">${ic('chercher',32)}<h2>Aucun modèle trouvé</h2><p>Modifiez ou réinitialisez les filtres.</p></div>`;
   }
-  champ.oninput=afficher;
-  for(const select of [...filtres,ordreTri])select.onchange=afficher;
+  for(const select of filtres)select.onchange=afficher;
   reset.onclick=()=>{
     for(const f of filtres)f.value='';
-    champ.value='';afficher();champ.focus();
+    afficher();filtres[0].focus();
   };
   afficher();lib.scrollTop=0;
 }
 async function aller(dest){
-  if(dest==='editeur'&&!d)return charger(vierge());
+  if(dest==='editeur'&&!d)return charger(vierge($('[data-filtre=organisme]')?.value||undefined));
   if(vue===dest&&dest==='editeur')return;
   if(!['editeur','modeles'].includes(dest))return;
   const model=dest==='modeles';
@@ -520,7 +508,7 @@ async function traiter(b){
   if(k==='fermer')return fermer();
   if(k==='aide')return aide();
   if(k==='prompt')return promptChat();
-  if(k==='nouvelle')return creer(vierge());
+  if(k==='nouvelle')return creer(vierge(vue==='modeles'?($('[data-filtre=organisme]')?.value||undefined):d?.organisme));
   if(k==='options')return menu(b,optionsFiche());
   if(k==='renommer')return renommer();
   if(k==='enregistrer'||k==='portable')return sauvegardePortable();
@@ -530,7 +518,7 @@ async function traiter(b){
   }
   if(k==='reset')return confirmer('Réinitialiser la fiche ?','Le contenu actuel sera remplacé par le modèle de départ ou une fiche vierge. Vous pourrez annuler cette opération.','Réinitialiser',()=>{
     const i=index.findIndex(x=>x.id===d.modele);
-    changer('',()=>d={...(i<0?vierge():modele(i)),nom:d.nom},true);entete();
+    changer('',()=>d={...(i<0?vierge(d.organisme):modele(i)),nom:d.nom},true);entete();
   });
   if(k==='restaurer')return restaurer();
   if(k==='undo')return historiqueVers(historique,futur);

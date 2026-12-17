@@ -184,5 +184,239 @@
     "id": "GENERIQUE_FIFPL_CV_PI-VC_2J_COUT",
     "nom": "Modèle générique · PI VC 2 jours · FIF PL",
     "generique": true
+  },
+  {
+    "id": "AFMC_DPC_CV_FC_1J_INDEM",
+    "nom": "AFMC · FC · CV 1 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_EL_PI-AC_INDEM",
+    "nom": "AFMC · PI AC · e-learning · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_FC-MSU_2J_INDEM",
+    "nom": "AFMC · FC MSU · CV 2 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_EL_FC_COUT",
+    "nom": "AFMC · FC · e-learning · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_FC_1J_COUT",
+    "nom": "AFMC · FC · CV 1 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_EL_EPP-AC_INDEM",
+    "nom": "AFMC · EPP AC · e-learning · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_EPP-VC_1J_INDEM",
+    "nom": "AFMC · EPP VC · CV 1 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_FC_2J_INDEM",
+    "nom": "AFMC · FC · CV 2 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_FC_2J_COUT",
+    "nom": "AFMC · FC · CV 2 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_EL_FC_INDEM",
+    "nom": "AFMC · FC · e-learning · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_EPP-VC_2J_INDEM",
+    "nom": "AFMC · EPP VC · CV 2 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_EL_EPP-VC_INDEM",
+    "nom": "AFMC · EPP VC · e-learning · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_FC_1J_COUT",
+    "nom": "AFMC · FC · CV 1 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_FC_2J_COUT",
+    "nom": "AFMC · FC · CV 2 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_PI-VC_1J_INDEM",
+    "nom": "AFMC · PI VC · CV 1 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_PI-VC_2J_INDEM",
+    "nom": "AFMC · PI VC · CV 2 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_EL_PI-VC_INDEM",
+    "nom": "AFMC · PI VC · e-learning · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_EL_FC-MSU_INDEM",
+    "nom": "AFMC · FC MSU · e-learning · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_FC-MSU_1J_INDEM",
+    "nom": "AFMC · FC MSU · CV 1 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_EPP-AC_1J_INDEM",
+    "nom": "AFMC · EPP AC · CV 1 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_EPP-AC_2J_INDEM",
+    "nom": "AFMC · EPP AC · CV 2 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_PI-AC_1J_INDEM",
+    "nom": "AFMC · PI AC · CV 1 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_DPC_CV_PI-AC_2J_INDEM",
+    "nom": "AFMC · PI AC · CV 2 j · INDEM",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_EL_FC_COUT",
+    "nom": "AFMC · FC · e-learning · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_EL_FC-MSU_COUT",
+    "nom": "AFMC · FC MSU · e-learning · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_FC-MSU_1J_COUT",
+    "nom": "AFMC · FC MSU · CV 1 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_FC-MSU_2J_COUT",
+    "nom": "AFMC · FC MSU · CV 2 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_EL_EPP-AC_COUT",
+    "nom": "AFMC · EPP AC · e-learning · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_EPP-AC_1J_COUT",
+    "nom": "AFMC · EPP AC · CV 1 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_EPP-AC_2J_COUT",
+    "nom": "AFMC · EPP AC · CV 2 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_EL_EPP-VC_COUT",
+    "nom": "AFMC · EPP VC · e-learning · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_EPP-VC_1J_COUT",
+    "nom": "AFMC · EPP VC · CV 1 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_EPP-VC_2J_COUT",
+    "nom": "AFMC · EPP VC · CV 2 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_EL_PI-AC_COUT",
+    "nom": "AFMC · PI AC · e-learning · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_PI-AC_1J_COUT",
+    "nom": "AFMC · PI AC · CV 1 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_PI-AC_2J_COUT",
+    "nom": "AFMC · PI AC · CV 2 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_EL_PI-VC_COUT",
+    "nom": "AFMC · PI VC · e-learning · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_PI-VC_1J_COUT",
+    "nom": "AFMC · PI VC · CV 1 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
+  },
+  {
+    "id": "AFMC_FIFPL_CV_PI-VC_2J_COUT",
+    "nom": "AFMC · PI VC · CV 2 j · COÛT",
+    "generique": true,
+    "organisme": "AFMC"
   }
 ]

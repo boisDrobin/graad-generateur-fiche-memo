@@ -64,11 +64,11 @@ export function cesures(mot, config=C.typo){
   return points;
 }
 
-export function typographie(ctx, options={}){
+export function typographie(ctx, options={}, charteActive=C){
   const param={...C.typo,...options};
   const styles={};
-  for(const [key,[font,pt,couleur,approche=0]] of Object.entries(C.styles)){
-    styles[key]={font,size:px(pt),color:C.couleurs[couleur],tracking:px(pt)*approche/1000};
+  for(const [key,[font,pt,couleur,approche=0]] of Object.entries(charteActive.styles)){
+    styles[key]={font,size:px(pt),color:charteActive.couleurs[couleur],tracking:px(pt)*approche/1000};
   }
   function appliquer(style){
     ctx.font=style.size+'px '+style.font;

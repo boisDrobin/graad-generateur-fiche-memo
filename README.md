@@ -1,8 +1,8 @@
-# GRAAD Santé · Fiches mémo
+# GRAAD Santé et AFMC · Fiches mémo
 
 [Ouvrir l’éditeur](https://boisdrobin.github.io/graad-generateur-fiche-memo/) · [Guide utilisateur](https://boisdrobin.github.io/graad-generateur-fiche-memo/application/guide.html)
 
-La galerie propose 39 modèles distanciels, dont 21 DPC et 18 FIF PL. Choisissez un modèle ou créez une fiche vierge. Les durées sont indicatives. La disponibilité d’un modèle ne confirme aucune éligibilité à un financement. Vérifiez la référence, le public, les mentions et les montants avant diffusion.
+La galerie propose 78 modèles distanciels. GRAAD Santé et AFMC disposent chacun de 21 modèles DPC et 18 FIF PL. Le premier filtre choisit l’organisme. La carte détermine la charte, les coordonnées et le pied de page. Choisissez un modèle ou créez une fiche vierge. Les durées sont indicatives. La disponibilité d’un modèle ne confirme aucune éligibilité à un financement. Vérifiez la référence, le public, les mentions et les montants avant diffusion.
 
 Les logos ODPC et FIF PL sont intégrés aux ressources du site. Le financeur sélectionne le bon logo dans l’aperçu et les exports, dès la première ouverture et en navigation privée. Les cartes FIF PL utilisent la référence NACPRO et le bloc COÛT.
 

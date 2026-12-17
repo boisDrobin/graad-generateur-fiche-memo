@@ -1,4 +1,5 @@
 import { charte as C, px } from './charte.js';
+import {chartePour} from './organismes.js';
 import { typographie, verifierPolices } from './typographie.js';
 
 const cache=new Map();
@@ -16,7 +17,7 @@ async function lireImage(url){
   return cache.get(url);
 }
 const asset=nom=>lireImage(new URL('../assets/'+nom,import.meta.url).href);
-async function ressources(d){
+async function ressources(d,C){
   const mac=C.macarons[d.macaron];
   if(!mac||!C.financeurs[d.financeur])throw Error('Financeur ou macaron non documenté.');
   const images={fond:asset(C.fond),coin:asset(C.financeurs[d.financeur]),macaron:asset('macarons/'+mac[0]),
@@ -46,11 +47,12 @@ export function placerPhoto(ctx,image,masque,{zoom=1,dx,dy,taillePlacee=false}={
 
 // Toutes les mesures sont en pixels à 300 ppp. Aucune lecture des documents de référence.
 export async function rendreFiche(d,commun,options={}){
-  const [polices,img]=await Promise.all([verifierPolices(),ressources(d)]);
+  const C=chartePour(d);
+  const [polices,img]=await Promise.all([verifierPolices(),ressources(d,C)]);
   const canvas=document.createElement('canvas');
   canvas.width=C.page.w; canvas.height=C.page.h;
   const ctx=canvas.getContext('2d');
-  const t=typographie(ctx,options.typo);
+  const t=typographie(ctx,options.typo,C);
   const S=t.styles;
   const layout=d.composition??{};
   const journal={polices,lignes:[],depassements:[],puces:[],alertes:[]};
@@ -95,7 +97,7 @@ export async function rendreFiche(d,commun,options={}){
   const ty=py-(layout.espaceTitrePublic??h.espaceTitrePublic)-(title.length-1)*h.pas;
   const top=ty-(layout.ecartPastille??h.ecartPastille);
   signaler('pastille','collision avec la référence',h.basReference-top);
-  ctx.drawImage(img.pastille,h.pastille[0],Math.round(top)-1);
+  ctx.drawImage(img.pastille,h.pastille[0],Math.round(top)+(h.decalageCache??-1));
   fixe('pastille',d.pastille,S.pastille,[h.pastille[1],top+h.pastille[2],h.pastille[3]]);
   const b=C.colonnes;
   const indent=layout.retraitObjectifs??b.retraitObjectifs;
@@ -174,6 +176,12 @@ export async function rendreFiche(d,commun,options={}){
   commun.legales.forEach((s,i)=>{
     const cut=i===0?s.indexOf(' - '):0;
     const runs=cut>0?[t.segment(s.slice(0,cut),S.legales,{font:'M600'}),t.segment(s.slice(cut),S.legales)]:[t.segment(s,S.legales)];
+    // Dans le pied AFMC seul le numéro de téléphone original est en bleu.
+    const tel=commun.telephone, pos=i===0&&foot.telephoneEnCouleur&&tel?s.indexOf(tel,cut):-1;
+    if(pos>cut&&cut>0){
+      runs.splice(1,1,t.segment(s.slice(cut,pos),S.legales),
+        t.segment(tel,S.legales,{color:S.contact.color}),t.segment(s.slice(pos+tel.length),S.legales));
+    }
     ligne('mentions',foot.legales[0],foot.legales[1]+i*px(foot.interligne),runs,foot.legales[2],true);
   });
 
@@ -193,5 +201,5 @@ export async function rendreFiche(d,commun,options={}){
   }
   for(const [zone,bottom] of Object.entries(bottoms))signaler(zone,'hauteur',bottom-b.bas);
   journal.bas=bottoms;
-  return {canvas,journal,graphics};
+  return {canvas,journal,graphics,macaron:img.macaron};
 }

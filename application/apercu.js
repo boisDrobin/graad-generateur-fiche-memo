@@ -1,4 +1,5 @@
 import {charte as C} from '../moteur/charte.js';
+import {chartePour} from '../moteur/organismes.js';
 import {rendreFiche,placerPhoto} from '../moteur/rendu.js';
 import {pourRendu,controles,valeurs,sansMacaronVC} from './modele.js';
 import {decoder} from './stockage.js';
@@ -6,7 +7,7 @@ import {$,btn} from './ui.js';
 
 const ressource=path=>{const img=new Image();img.src='assets/'+path;return img;};
 const masque=ressource(C.image.cache);
-const macarons=Object.fromEntries(Object.entries(C.macarons).map(([id,[path]])=>[id,ressource('macarons/'+path)]));
+
 function choix(d){return sansMacaronVC(d)?'':valeurs(d).macaron;}
 export async function composer(d){
   const image=await decoder(d.photo);
@@ -15,8 +16,8 @@ export async function composer(d){
   if(!choix(d)){
     const ctx=resultat.canvas.getContext('2d');
     await masque.decode();
-    const [,x,y]=C.macarons.CV;
-    ctx.fillStyle='white';ctx.fillRect(x,y,macarons.CV.width,macarons.CV.height);
+    const [,x,y]=chartePour(d).macarons.CV;
+    ctx.fillStyle='white';ctx.fillRect(x,y,resultat.macaron.width,resultat.macaron.height);
     placerPhoto(ctx,image,masque,d.photo??{});
   }
   return {...resultat,image,problemes:controles(d,resultat.journal)};
@@ -95,7 +96,7 @@ export function photoDirecte(d,r){
     const ctx=c.getContext('2d'),key=choix(d);
     ctx.save();ctx.clearRect(0,0,c.width,c.height);ctx.translate(-C.image.x,-C.image.y);
     placerPhoto(ctx,r.image,masque,d.photo);
-    if(key&&macarons[key]?.naturalWidth)ctx.drawImage(macarons[key],...C.macarons[key].slice(1));
+    if(key&&r.macaron?.naturalWidth)ctx.drawImage(r.macaron,...chartePour(d).macarons[key].slice(1));
     ctx.restore();
   });
 }

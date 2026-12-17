@@ -1,0 +1,110 @@
+{
+  "financeur": "DPC",
+  "labelReference": "Référence DPC",
+  "modalite": "CV",
+  "action": "PI-VC",
+  "macaron": "CV",
+  "pastille": "CLASSE VIRTUELLE",
+  "intituleFormat": "Formation continue et vignettes cliniques",
+  "descriptionFormat": "Programme intégré : associez connaissances et amélioration de vos pratiques professionnelles.",
+  "composition": {
+    "margePublic": 85.375,
+    "espaceTitrePublic": 99.458,
+    "ecartPastille": 176.168,
+    "espaceObjectifs": 94.668,
+    "interligneObjectifs": 12,
+    "retraitObjectifs": 78,
+    "espaceResume": 59.668,
+    "cesureResume": true
+  },
+  "reference": "À renseigner",
+  "publics": "À renseigner",
+  "professions": [],
+  "titre": "Lorem ipsum",
+  "heures": 14,
+  "jours": 2,
+  "descriptionDuree": "Formation en classe virtuelle sur deux journées.",
+  "photo": {
+    "source": "assets/visuels/mixte-cv-place-0feb370e.png",
+    "zoom": 1,
+    "dx": -12,
+    "dy": -11,
+    "taillePlacee": true
+  },
+  "tarif": {
+    "libelle": "INDEM",
+    "centimes": null,
+    "texte": "Recevez jusqu’à {montant} d’indemnités",
+    "financement": "Formation éligible aux financements DPC",
+    "reserve": "(sous réserve de la disponibilité de vos droits)",
+    "emphasis": "DPC"
+  },
+  "objectifs": [
+    {
+      "texte": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "gras": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "texte": "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "gras": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "texte": "Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
+      "gras": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "texte": "Duis aute irure dolor in reprehenderit in voluptate velit esse.",
+      "gras": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "texte": "Excepteur sint occaecat cupidatat non proident, sunt in culpa.",
+      "gras": [
+        [
+          0,
+          9
+        ]
+      ]
+    }
+  ],
+  "resume": [
+    {
+      "texte": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "gras": [
+        [
+          0,
+          26
+        ]
+      ]
+    },
+    {
+      "texte": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+      "gras": [
+        [
+          111,
+          130
+        ]
+      ]
+    }
+  ],
+  "msu": false
+}

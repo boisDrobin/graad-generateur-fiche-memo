@@ -1,4 +1,4 @@
-import {charte as C} from '../moteur/charte.js';
+import {chartePour} from '../moteur/organismes.js';
 
 export const rubriques=['Général','Formation','Financement','Objectifs','Résumé','Photo'];
 export const actions={'FC':'Formation continue','EPP-AC':'EPP · Audit clinique','PI-AC':'Programme intégré · Audit clinique',
@@ -12,12 +12,14 @@ export const json=async path=>{
 };
 export const [commun,index,grille]=await Promise.all(['temoins/commun.json','temoins/index.json','application/donnees/forfaits-2026.json'].map(json));
 export const sources=await Promise.all(index.map(m=>json('temoins/'+m.id+'.json')));
+const coordonnees={ 'GRAAD Santé':commun };
+if(index.some(m=>m.organisme==='AFMC'))coordonnees.AFMC=await json('assets/afmc/coordonnees.json');
 export const professions=Object.fromEntries(Object.entries(grille.professions).map(([k,p])=>[k,p.nom]));
 export const choixPhoto=new Set(sources.map(d=>d.photo.source));
 // Le catalogue fournit des textes et des visuels. Il ne valide aucun droit à financement.
 const initiale=(s,i)=>s.msu===true||index[i].id==='MIXTE_CV_FC_16H_003_XXX';
 function exemple(d,msu=d.msu&&d.action==='FC'){
-  return sources.find((s,i)=>s.financeur===d.financeur&&s.modalite===d.modalite&&
+  return sources.find((s,i)=>(index[i].organisme??'GRAAD Santé')===(d.organisme??'GRAAD Santé')&&s.financeur===d.financeur&&s.modalite===d.modalite&&
     (s.action==='PI'?'PI-AC':s.action)===d.action&&initiale(s,i)===msu);
 }
 export const offreMSU=d=>d.action==='FC'&&!!exemple(d,true);
@@ -40,11 +42,11 @@ export const arrondir=s=>String(s).replace('.',',');
 export const compter=t=>Array.from(t.replace(/[\n\r]/g,'')).length;
 export const total=ps=>ps.reduce((s,p)=>s+compter(p.texte),0);
 export const paragraphe=(texte='')=>({texte,gras:[]});
-export function vierge(){
-  return {nom:'',titre:'',publics:'',professions:[],reference:'',financeur:'DPC',action:'FC',modalite:'CV',heures:'',jours:'',
+export function vierge(organisme='GRAAD Santé'){
+  return {organisme,nom:'',titre:'',publics:'',professions:[],reference:'',financeur:'DPC',action:'FC',modalite:'CV',heures:'',jours:'',
     annee:String(new Date().getFullYear()),msu:false,heuresFC:'',heuresEPP:'',sigle:'',numeroCourt:'',code:'',typeTarif:'INDEM',
     cout:'',grasCout:[],phrase:'Recevez jusqu’à {montant} d’indemnités',labelFormat:'FORMAT',labelDuree:'DURÉE',labelPublic:'Publics concernés',
-    commun:structuredClone(commun),composition:{},custom:{},objectifs:[],resume:[paragraphe()],photo:null,modele:'',revoir:false};
+    commun:structuredClone(coordonnees[organisme]),composition:{},custom:{},objectifs:[],resume:[paragraphe()],photo:null,modele:'',revoir:false};
 }
 // Grille en centimes et temps en minutes. Aucun droit individuel déduit du barème.
 export function calcul(d){
@@ -84,18 +86,19 @@ export function suggestions(d){
   const cv=d.modalite==='CV',fif=d.financeur==='FIF PL';
   const ex=exemple(d),connu=!!ex;
   const estimation=calcul(d);
+  const duree=d.organisme==='AFMC'?sources.find((s,i)=>index[i].organisme==='AFMC'&&s.modalite===d.modalite&&(!cv||s.jours===Number(d.jours))):null;
   return {
     labelReference:fif?'Référence NACPRO':'Référence DPC',pastille:cv?'CLASSE VIRTUELLE':'100% E-LEARNING',
     macaron:connu?ex.macaron:'',intituleFormat:connu?ex.intituleFormat:'',descriptionFormat:connu?ex.descriptionFormat:'',
     texteDuree:minutes(d.heures)?arrondir(d.heures)+' heure'+(decimal(d.heures)>1?'s':''):'',
-    descriptionDuree:!cv?sources[1].descriptionDuree:Number(d.jours)===1?sources[0].descriptionDuree:Number(d.jours)===2?sources[2].descriptionDuree:'',
+    descriptionDuree:duree?.descriptionDuree??(!cv?sources[1].descriptionDuree:Number(d.jours)===1?sources[0].descriptionDuree:Number(d.jours)===2?sources[2].descriptionDuree:''),
     montant:estimation.ps>0?arrondir(estimation.ps/100):'',
     financement:connu?ex.tarif.financement:'',reserve:connu?ex.tarif.reserve:'',emphasis:connu?ex.tarif.emphasis:''
   };
 }
 export function modele(i){
   const src=structuredClone(sources[i]),{id,nom}=index[i],pieces=id.split('_');
-  const d={...vierge(),modele:id,nom,titre:src.titre,publics:src.publics,financeur:src.financeur,reference:src.reference,
+  const d={...vierge(index[i].organisme),modele:id,nom,titre:src.titre,publics:src.publics,financeur:src.financeur,reference:src.reference,
     heures:String(src.heures),jours:String(src.jours??''),annee:'2026',msu:initiale(src,i),professions:src.professions??[pieces[0]==='KINE'?'masseurs_kinesitherapeutes':'medecins'],
     sigle:pieces[0],numeroCourt:pieces[4],code:pieces[5]||'',action:src.action==='PI'?'PI-AC':src.action,modalite:src.modalite,
     typeTarif:src.tarif.libelle,photo:src.photo,objectifs:src.objectifs,resume:src.resume,composition:src.composition};
@@ -173,7 +176,8 @@ export function controles(d,j){
   for(const {zone,axe,px} of maxima.values())ajouter(parZone[zone]??0,`${zones[zone]??zone} · ${axe} · dépassement de ${arrondir(px)} px.`,zone,true);
   return erreurs;
 }
-export function mesure(j,z){
+export function mesure(j,z,d={}){
+  const C=chartePour(d);
   const lignes=j.lignes.filter(l=>l.zone===z),h=C.entete,b=C.colonnes;
   const haut=['titre','publics'].includes(z);
   const place=haut?h.bas-h.basReference:b.bas-b.haut;

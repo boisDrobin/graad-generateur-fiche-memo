@@ -64,7 +64,11 @@ export async function relire(fichier){
   valide(b?.format==='graad-sante'&&b.version===1&&Array.isArray(b.fiches)&&b.fiches.length);
   if(b.automatiques!==undefined)valide(Array.isArray(b.automatiques)&&b.automatiques.length===b.fiches.length);
   for(const [index,d] of b.fiches.entries()){
-    const ex=vierge();
+    valide(objet(d));
+    if(!Object.hasOwn(d,'organisme'))d.organisme='GRAAD Santé';
+    valide(['GRAAD Santé','AFMC'].includes(d.organisme));
+    valide(typeof d.modele==='string'&&(!d.modele||d.modele.startsWith('AFMC_')===(d.organisme==='AFMC')));
+    const ex=vierge(d.organisme);
     valide(objet(d)&&Object.keys(d).every(k=>Object.hasOwn(ex,k)));
     for(const [k,v] of Object.entries(ex))valide(typeof v===typeof d[k]);
     valide(Object.hasOwn(actions,d.action)&&['DPC','FIF PL'].includes(d.financeur)&&['EL','CV'].includes(d.modalite)&&['COÛT','INDEM'].includes(d.typeTarif));

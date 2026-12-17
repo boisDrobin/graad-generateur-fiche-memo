@@ -14,10 +14,12 @@ export const [commun,index,grille]=await Promise.all(['temoins/commun.json','tem
 export const sources=await Promise.all(index.map(m=>json('temoins/'+m.id+'.json')));
 export const professions=Object.fromEntries(Object.entries(grille.professions).map(([k,p])=>[k,p.nom]));
 export const choixPhoto=new Set(sources.map(d=>d.photo.source));
-// Le document EPP en classe virtuelle porte le macaron CV. Les autres cas VC restent non documentés.
-const vignettesCV=sources.find(s=>s.financeur==='DPC'&&s.modalite==='CV'&&s.action==='EPP-VC');
-const eppCV=d=>!!vignettesCV&&d.financeur==='DPC'&&d.modalite==='CV'&&d.action==='EPP-VC';
-export const sansMacaronVC=d=>d.action.endsWith('VC')&&!eppCV(d);
+// En EPP DPC, la classe virtuelle conserve le macaron CV du document d'origine.
+// Seul l'e-learning utilise le macaron dédié aux vignettes cliniques.
+const vignettes=d=>d.action==='EPP-VC'&&d.financeur==='DPC'&&sources.find(s=>
+  s.financeur===d.financeur&&s.modalite===d.modalite&&s.action===d.action);
+if(sources.some(s=>s.macaron==='VC'))badges.VC='Vignettes cliniques EPP';
+export const sansMacaronVC=d=>d.action.endsWith('VC')&&!vignettes(d);
 export const champsAuto=['labelReference','pastille','macaron','intituleFormat','descriptionFormat','texteDuree','descriptionDuree','montant','financement','reserve','emphasis'];
 export const contexte=['financeur','action','heures','jours','professions','modalite','msu','annee','heuresFC','heuresEPP'];
 export const euro=c=>c==null?'—':(c/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
@@ -76,8 +78,9 @@ export function calcul(d){
 }
 export function suggestions(d){
   const cv=d.modalite==='CV',fif=d.financeur==='FIF PL',msu=d.msu&&d.action==='FC'&&cv&&!fif;
-  const ex=eppCV(d)?vignettesCV:msu?sources[2]:cv?(fif?sources[4]:sources[0]):d.action==='FC'?sources[3]:d.action==='EPP-AC'?sources[5]:sources[1];
-  const connu=(cv?d.action==='FC'||eppCV(d):!fif && !d.action.endsWith('VC'));
+  const vc=vignettes(d);
+  const ex=vc||(msu?sources[2]:cv?(fif?sources[4]:sources[0]):d.action==='FC'?sources[3]:d.action==='EPP-AC'?sources[5]:sources[1]);
+  const connu=!!vc||(cv?d.action==='FC':!fif && !d.action.endsWith('VC'));
   const estimation=calcul(d);
   return {
     labelReference:fif?'Référence NACPRO':'Référence DPC',pastille:cv?'CLASSE VIRTUELLE':'100% E-LEARNING',
@@ -94,6 +97,7 @@ export function modele(i){
     heures:String(src.heures),jours:String(src.jours??''),annee:'2026',msu:pieces[0]==='MIXTE',professions:src.professions??[pieces[0]==='KINE'?'masseurs_kinesitherapeutes':'medecins'],
     sigle:pieces[0],numeroCourt:pieces[4],code:pieces[5]||'',action:src.action==='PI'?'PI-AC':src.action,modalite:src.modalite,
     typeTarif:src.tarif.libelle,photo:src.photo,objectifs:src.objectifs,resume:src.resume,composition:src.composition};
+  if(index[i].generique)d.sigle=d.numeroCourt=d.code='';
   if(src.tarif.libelle==='COÛT'){d.cout=src.tarif.texte;d.grasCout=src.tarif.gras??[];}
   const props=suggestions(d);
   for(const key of champsAuto){

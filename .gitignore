@@ -41,6 +41,9 @@
 !/application/donnees/PEDIATRE_CV_EPP_7H_190_EAP.webp
 !/application/donnees/DENTISTE_CV_FC_9H_215_CBE.webp
 !/application/donnees/IDE_CV_FC_12H_220d7_ACD.webp
+!/application/donnees/GENERIQUE_DPC_EL_FC_INDEM.webp
+!/application/donnees/GENERIQUE_DPC_CV_EPP-VC_2J_INDEM.webp
+!/application/donnees/GENERIQUE_DPC_EL_EPP-VC_INDEM.webp
 !/moteur/charte.js
 !/moteur/export.js
 !/moteur/rendu.js
@@ -57,6 +60,9 @@
 !/temoins/PEDIATRE_CV_EPP_7H_190_EAP.json
 !/temoins/DENTISTE_CV_FC_9H_215_CBE.json
 !/temoins/IDE_CV_FC_12H_220d7_ACD.json
+!/temoins/GENERIQUE_DPC_EL_FC_INDEM.json
+!/temoins/GENERIQUE_DPC_CV_EPP-VC_2J_INDEM.json
+!/temoins/GENERIQUE_DPC_EL_EPP-VC_INDEM.json
 !/assets/backgrounds/fond-commun.png
 !/assets/decorations/masque-image-place-c12448af.png
 !/assets/decorations/pastille-place-556d26db.png
@@ -71,8 +77,10 @@
 !/assets/logos/coin-odpc-ombre-891ae0ea.png
 !/assets/logos/coin-fif-pl-ombre-c56c9399.png
 !/assets/logos/symbole-g-teinte-72a8e3e4.png
+!/assets/logos/symbole-g-or-d7e169a4.svg
 !/assets/macarons/classe-virtuelle-place-dfd798f5.png
 !/assets/macarons/epp-audit-place-19122e52.png
+!/assets/macarons/Macaron EPP pour vignettes cliniques.png
 !/assets/macarons/fc-dpc-place-66d7d997.png
 !/assets/macarons/pi-place-52afee95.png
 !/assets/visuels/anesth-el-place-5100438d.png

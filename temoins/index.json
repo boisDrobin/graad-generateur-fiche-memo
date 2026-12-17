@@ -34,5 +34,20 @@
   {
     "id": "IDE_CV_FC_12H_220d7_ACD",
     "nom": "Infirmiers"
+  },
+  {
+    "id": "GENERIQUE_DPC_EL_FC_INDEM",
+    "nom": "Modèle générique · FC e-learning",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_CV_EPP-VC_2J_INDEM",
+    "nom": "Modèle générique · EPP VC 2 jours",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_EL_EPP-VC_INDEM",
+    "nom": "Modèle générique · EPP VC e-learning",
+    "generique": true
   }
 ]

@@ -377,7 +377,7 @@ function galerieModeles(){
   const heures=n=>String(n).replace('.',',')+' h';
   const liste=cartes.map(t=>{
     const action=t.action.replaceAll('-',' '),modalite=modes[t.modalite];
-    const specialite=t.nom.replace(/ · (?:FIF PL|EPP)$/u,'');
+    const specialite=index[t.index].generique?'Modèle générique':t.nom.replace(/ · (?:FIF PL|EPP)$/u,'');
     const duree=[t.jours&&jours(t.jours),heures(t.heures)].filter(Boolean).join(' · ');
     const recherche=normal([t.nom,t.titre,t.reference,t.publics,t.financeur,modalite,t.modalite,action,actions[t.action],
       t.msu?'MSU initiale':'',duree,t.typeTarif].join(' '));
@@ -459,6 +459,7 @@ function galerieModeles(){
   afficher();lib.scrollTop=0;
 }
 async function aller(dest){
+  if(dest==='editeur'&&!d)return charger(vierge());
   if(vue===dest&&dest==='editeur')return;
   if(!['editeur','modeles'].includes(dest))return;
   const model=dest==='modeles';
@@ -691,7 +692,7 @@ window.addEventListener('beforeunload',e=>{
   if(modifie){e.preventDefault();e.returnValue='';}
 });
 async function demarrer(){
-  await charger(modele(0));
+  await aller('modeles');
   $('#attente').hidden=true;
 }
 demarrer().catch(e=>{$('#attente').textContent='Impossible de démarrer. '+e.message;});

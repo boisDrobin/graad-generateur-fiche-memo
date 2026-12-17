@@ -14,12 +14,16 @@ export const [commun,index,grille]=await Promise.all(['temoins/commun.json','tem
 export const sources=await Promise.all(index.map(m=>json('temoins/'+m.id+'.json')));
 export const professions=Object.fromEntries(Object.entries(grille.professions).map(([k,p])=>[k,p.nom]));
 export const choixPhoto=new Set(sources.map(d=>d.photo.source));
-// Seules les associations validées du catalogue sont disponibles pour les VC.
-// En ligne, EPP et PI gardent chacun leur macaron. En classe virtuelle, le macaron est CV.
-const vignettes=d=>['EPP-VC','PI-VC'].includes(d.action)&&d.financeur==='DPC'&&sources.find(s=>
-  s.financeur===d.financeur&&s.modalite===d.modalite&&s.action===d.action);
+// Le catalogue fournit des textes et des visuels. Il ne valide aucun droit à financement.
+const initiale=(s,i)=>s.msu===true||index[i].id==='MIXTE_CV_FC_16H_003_XXX';
+function exemple(d,msu=d.msu&&d.action==='FC'){
+  return sources.find((s,i)=>s.financeur===d.financeur&&s.modalite===d.modalite&&
+    (s.action==='PI'?'PI-AC':s.action)===d.action&&initiale(s,i)===msu);
+}
+export const offreMSU=d=>d.action==='FC'&&!!exemple(d,true);
 if(sources.some(s=>s.macaron==='VC'))badges.VC='Vignettes cliniques EPP';
-export const sansMacaronVC=d=>d.action.endsWith('VC')&&!vignettes(d);
+if(sources.some(s=>s.macaron==='FIFPL'))badges.FIFPL='Formation continue FIF PL';
+export const sansMacaronVC=d=>d.action.endsWith('VC')&&!exemple(d);
 export const champsAuto=['labelReference','pastille','macaron','intituleFormat','descriptionFormat','texteDuree','descriptionDuree','montant','financement','reserve','emphasis'];
 export const contexte=['financeur','action','heures','jours','professions','modalite','msu','annee','heuresFC','heuresEPP'];
 export const euro=c=>c==null?'—':(c/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
@@ -77,10 +81,8 @@ export function calcul(d){
   return {...premier,valeurs,motif:d.msu?'MSU initiale · hors quota.':premier.ps===0?'Aucune indemnité PS prévue. Vérifiez séparément le coût.':'Estimation avant vérification des droits.'};
 }
 export function suggestions(d){
-  const cv=d.modalite==='CV',fif=d.financeur==='FIF PL',msu=d.msu&&d.action==='FC'&&cv&&!fif;
-  const vc=vignettes(d);
-  const ex=vc||(msu?sources[2]:cv?(fif?sources[4]:sources[0]):d.action==='FC'?sources[3]:d.action==='EPP-AC'?sources[5]:sources[1]);
-  const connu=!!vc||(cv?d.action==='FC':!fif && !d.action.endsWith('VC'));
+  const cv=d.modalite==='CV',fif=d.financeur==='FIF PL';
+  const ex=exemple(d),connu=!!ex;
   const estimation=calcul(d);
   return {
     labelReference:fif?'Référence NACPRO':'Référence DPC',pastille:cv?'CLASSE VIRTUELLE':'100% E-LEARNING',
@@ -94,7 +96,7 @@ export function suggestions(d){
 export function modele(i){
   const src=structuredClone(sources[i]),{id,nom}=index[i],pieces=id.split('_');
   const d={...vierge(),modele:id,nom,titre:src.titre,publics:src.publics,financeur:src.financeur,reference:src.reference,
-    heures:String(src.heures),jours:String(src.jours??''),annee:'2026',msu:pieces[0]==='MIXTE',professions:src.professions??[pieces[0]==='KINE'?'masseurs_kinesitherapeutes':'medecins'],
+    heures:String(src.heures),jours:String(src.jours??''),annee:'2026',msu:initiale(src,i),professions:src.professions??[pieces[0]==='KINE'?'masseurs_kinesitherapeutes':'medecins'],
     sigle:pieces[0],numeroCourt:pieces[4],code:pieces[5]||'',action:src.action==='PI'?'PI-AC':src.action,modalite:src.modalite,
     typeTarif:src.tarif.libelle,photo:src.photo,objectifs:src.objectifs,resume:src.resume,composition:src.composition};
   if(index[i].generique)d.sigle=d.numeroCourt=d.code='';
@@ -146,10 +148,13 @@ export function controles(d,j){
   manque(0,'reference','Référence',d.reference);manque(0,'labelReference','Libellé de la référence',a.labelReference);
   if(!minutes(d.heures))ajouter(1,'Durée positive en heures requise.','heures');
   if(d.modalite==='CV'&&d.jours&&(!Number.isInteger(+d.jours)||+d.jours<1))ajouter(1,'Nombre de journées invalide.','jours');
-  if(d.action==='EPP-AC'&&d.modalite==='CV')ajouter(1,'En EPP, la classe virtuelle est réservée aux vignettes cliniques.','action');
+  if(d.action==='EPP-AC'&&d.modalite==='CV'&&!exemple(d))ajouter(1,'Aucun modèle d’audit clinique en classe virtuelle disponible.','action');
   if(sansMacaronVC(d))ajouter(1,'Macaron vignettes cliniques indisponible pour cette action.','action');
   else if(!badges[a.macaron])ajouter(1,'Choisissez le macaron adapté.','macaron');
-  if(d.msu&&(d.action!=='FC'||d.financeur!=='DPC'||d.modalite!=='CV'||d.professions.join()!=='medecins'))ajouter(1,'MSU initiale réservée au modèle FC en classe virtuelle DPC pour médecins.','msu');
+  if(d.msu&&!offreMSU(d))ajouter(1,'Choisissez une formation continue avec une variante MSU initiale.','msu');
+  if(d.msu&&d.financeur==='DPC'&&d.modalite==='CV'&&d.professions.join()!=='medecins'&&
+     (d.professions.length||!sources.some((s,i)=>s.msu&&index[i].id===d.modele)))
+    ajouter(1,'Vérifiez la profession du modèle MSU initial en classe virtuelle DPC.','msu');
   for(const [k,l] of Object.entries({pastille:'Pastille',intituleFormat:'Intitulé du format',descriptionFormat:'Description du format',texteDuree:'Libellé de durée',descriptionDuree:'Description de durée'}))manque(1,k,l,a[k]);
   if(d.typeTarif==='INDEM'){
     if(centimes(a.montant)==null)ajouter(2,'Indiquez le montant à afficher ou sélectionnez « Coût ».','montant');

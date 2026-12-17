@@ -2,7 +2,9 @@
 
 [Ouvrir l’éditeur](https://boisdrobin.github.io/graad-generateur-fiche-memo/) · [Guide utilisateur](https://boisdrobin.github.io/graad-generateur-fiche-memo/application/guide.html)
 
-La galerie propose 17 modèles distanciels, dont 15 DPC et 2 FIF PL. Choisissez un modèle ou créez une fiche vierge. Les logos ODPC et FIF PL sont intégrés aux ressources du site. Le financeur sélectionne le bon logo dans l’aperçu et les exports, dès la première ouverture et en navigation privée.
+La galerie propose 39 modèles distanciels, dont 21 DPC et 18 FIF PL. Choisissez un modèle ou créez une fiche vierge. Les durées sont indicatives. La disponibilité d’un modèle ne confirme aucune éligibilité à un financement. Vérifiez la référence, le public, les mentions et les montants avant diffusion.
+
+Les logos ODPC et FIF PL sont intégrés aux ressources du site. Le financeur sélectionne le bon logo dans l’aperçu et les exports, dès la première ouverture et en navigation privée. Les cartes FIF PL utilisent la référence NACPRO et le bloc COÛT.
 
 ## Sauvegarder et reprendre
 

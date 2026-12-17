@@ -19,6 +19,7 @@ export const charte = {
   macarons: {
     CV:['classe-virtuelle-place-dfd798f5.png',229,1094], PI:['pi-place-52afee95.png',226,1091],
     DPC:['fc-dpc-place-66d7d997.png',222,1088], AC:['epp-audit-place-19122e52.png',231,1095],
+    FIFPL:['fif-pl-formation-continue-0dedc9d3.png',222,1088,210,210],
     VC:['Macaron EPP pour vignettes cliniques.png',231,1095,192,192]
   },
   image:{ cache:'decorations/masque-image-place-c12448af.png',x:188,y:1053 },

@@ -74,5 +74,115 @@
     "id": "GENERIQUE_DPC_EL_PI-VC_INDEM",
     "nom": "Modèle générique · PI VC e-learning",
     "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_EL_FC-MSU_INDEM",
+    "nom": "Modèle générique · FC MSU e-learning · DPC",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_CV_FC-MSU_1J_INDEM",
+    "nom": "Modèle générique · FC MSU 1 jour · DPC",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_CV_EPP-AC_1J_INDEM",
+    "nom": "Modèle générique · EPP AC 1 jour · DPC",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_CV_EPP-AC_2J_INDEM",
+    "nom": "Modèle générique · EPP AC 2 jours · DPC",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_CV_PI-AC_1J_INDEM",
+    "nom": "Modèle générique · PI AC 1 jour · DPC",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_DPC_CV_PI-AC_2J_INDEM",
+    "nom": "Modèle générique · PI AC 2 jours · DPC",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_EL_FC_COUT",
+    "nom": "Modèle générique · FC e-learning · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_EL_FC-MSU_COUT",
+    "nom": "Modèle générique · FC MSU e-learning · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_CV_FC-MSU_1J_COUT",
+    "nom": "Modèle générique · FC MSU 1 jour · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_CV_FC-MSU_2J_COUT",
+    "nom": "Modèle générique · FC MSU 2 jours · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_EL_EPP-AC_COUT",
+    "nom": "Modèle générique · EPP AC e-learning · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_CV_EPP-AC_1J_COUT",
+    "nom": "Modèle générique · EPP AC 1 jour · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_CV_EPP-AC_2J_COUT",
+    "nom": "Modèle générique · EPP AC 2 jours · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_EL_EPP-VC_COUT",
+    "nom": "Modèle générique · EPP VC e-learning · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_CV_EPP-VC_1J_COUT",
+    "nom": "Modèle générique · EPP VC 1 jour · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_CV_EPP-VC_2J_COUT",
+    "nom": "Modèle générique · EPP VC 2 jours · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_EL_PI-AC_COUT",
+    "nom": "Modèle générique · PI AC e-learning · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_CV_PI-AC_1J_COUT",
+    "nom": "Modèle générique · PI AC 1 jour · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_CV_PI-AC_2J_COUT",
+    "nom": "Modèle générique · PI AC 2 jours · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_EL_PI-VC_COUT",
+    "nom": "Modèle générique · PI VC e-learning · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_CV_PI-VC_1J_COUT",
+    "nom": "Modèle générique · PI VC 1 jour · FIF PL",
+    "generique": true
+  },
+  {
+    "id": "GENERIQUE_FIFPL_CV_PI-VC_2J_COUT",
+    "nom": "Modèle générique · PI VC 2 jours · FIF PL",
+    "generique": true
   }
 ]

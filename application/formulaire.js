@@ -1,7 +1,7 @@
 import {ic} from './icones.js';
 import {html,affiche,texteHTML} from './texte.js';
 import {btn,entree as field,option,note} from './ui.js';
-import {valeurs,calcul,professions,modes,actions,badges,grille,euro,nomExport} from './modele.js';
+import {valeurs,calcul,professions,modes,actions,badges,grille,euro,nomExport,offreMSU} from './modele.js';
 
 const duo=(a,b)=>`<div class="duo">${a}${b}</div>`;
 const bloc=(title,body,show=false)=>`<details ${show?'open':''}><summary>${title}${ic('descendant',16)}</summary><div class="developpe">${body}</div></details>`;
@@ -55,7 +55,7 @@ export function formulaire(d,section){
     s+=duo(input('action','Type d’action',{choix:actions}),input('modalite','Modalité pédagogique',{choix:modes}));
     s+=duo(input('heures','Durée en heures',{attr:'inputmode="decimal"',placeholder:'Ex. 7'}),d.modalite==='CV'?input('jours','Nombre de journées',{attr:'inputmode="numeric"',placeholder:'Ex. 1'}):auto('texteDuree','Texte de durée'));
     if(d.action.startsWith('PI'))s+=duo(input('heuresFC','Composante FC (h)',{attr:'inputmode="decimal"'}),input('heuresEPP','Composante EPP (h)',{attr:'inputmode="decimal"'}))+`<div class="aide" id="ventilation"></div>`;
-    if(d.msu||d.action==='FC'&&d.modalite==='CV'&&d.financeur==='DPC')s+=check('msu',d.msu,'Formation initiale MSU hors quota');
+    if(d.msu||offreMSU(d))s+=check('msu',d.msu,d.financeur==='DPC'?'Formation initiale MSU hors quota':'Formation initiale MSU');
     s+=duo(auto('pastille','Pastille supérieure'),auto('macaron','Macaron de la photo',{choix:{'':'À sélectionner',...badges}}));
     s+=auto('intituleFormat','Intitulé du format')+auto('descriptionFormat','Présentation du format',{type:'area'});
     if(d.modalite==='CV')s+=auto('texteDuree','Texte de durée');

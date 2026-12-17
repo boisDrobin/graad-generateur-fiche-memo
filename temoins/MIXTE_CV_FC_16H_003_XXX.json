@@ -1,0 +1,121 @@
+{
+  "financeur": "DPC",
+  "reference": "94632600003",
+  "labelReference": "Référence DPC",
+  "modalite": "CV",
+  "action": "FC",
+  "macaron": "CV",
+  "pastille": "CLASSE VIRTUELLE",
+  "titre": "Formation initiale à la maîtrise de stage universitaire des médecins - étudiants de troisième cycle",
+  "publics": "médecins généralistes et spécialistes libéraux installés depuis au moins un an, souhaitant devenir MSU de troisième cycle (sans formation MSU préalable).",
+  "heures": 16,
+  "jours": 2,
+  "intituleFormat": "Formation initiale MSU en classe virtuelle",
+  "descriptionFormat": "Participez à la classe virtuelle depuis n’importe quel lieu équipé d’une connexion internet",
+  "descriptionDuree": "Formation en classe virtuelle sur deux journées",
+  "tarif": {
+    "libelle": "INDEM",
+    "centimes": 72000,
+    "texte": "Recevez jusqu’à {montant} d’indemnités",
+    "financement": "Financement ANDPC hors quota annuel DPC",
+    "reserve": "(Sous réserve des conditions d’éligibilité)",
+    "emphasis": ""
+  },
+  "objectifs": [
+    {
+      "texte": "Connaître le cadre réglementaire et administratif de la MSU.",
+      "gras": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "texte": "Comprendre les spécificités du troisième cycle médical.",
+      "gras": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "texte": "Organiser l’accueil et la supervision de l’étudiant.",
+      "gras": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "texte": "Favoriser le raisonnement clinique et l’autonomie de l’étudiant.",
+      "gras": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "texte": "Repérer les difficultés et adapter l’accompagnement.",
+      "gras": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "texte": "Évaluer les compétences et formuler un feedback constructif.",
+      "gras": [
+        [
+          0,
+          8
+        ]
+      ]
+    }
+  ],
+  "resume": [
+    {
+      "texte": "Les stages ambulatoires occupent une place essentielle dans la formation des futurs médecins, favorisant l’acquisition de compétences au plus près des réalités cliniques. L’arrêté du 5 juillet 2024 structure la formation des Maîtres de Stage des Universités (MSU) autour d’un référentiel national de compétences pédagogiques. ",
+      "gras": [
+        [
+          137,
+          170
+        ]
+      ]
+    },
+    {
+      "texte": "",
+      "gras": []
+    },
+    {
+      "texte": "Cette formation initiale s’adresse aux médecins généralistes et spécialistes souhaitant encadrer des étudiants de troisième cycle. Elle vise à leur apporter les connaissances réglementaires, les méthodes et les outils pédagogiques nécessaires pour organiser un stage, superviser le raisonnement clinique, favoriser l’autonomie et évaluer les compétences des étudiants dans un environnement bienveillant et sécurisé.",
+      "gras": [
+        [
+          39,
+          76
+        ]
+      ]
+    }
+  ],
+  "photo": {
+    "source": "assets/visuels/mixte-cv-place-0feb370e.png",
+    "zoom": 1,
+    "dx": -12,
+    "dy": -11,
+    "taillePlacee": true
+  },
+  "composition": {
+    "margePublic": 76.375,
+    "espaceTitrePublic": 101.458,
+    "retraitObjectifs": 84,
+    "ecartPastille": 176.168,
+    "espaceObjectifs": 69.668,
+    "interligneObjectifs": 12,
+    "espaceResume": 57.668,
+    "cesureResume": true
+  }
+}

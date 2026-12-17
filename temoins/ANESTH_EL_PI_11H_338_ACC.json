@@ -1,0 +1,121 @@
+{
+  "financeur": "DPC",
+  "reference": "94632425338",
+  "labelReference": "Référence DPC",
+  "modalite": "EL",
+  "action": "PI",
+  "macaron": "PI",
+  "pastille": "100% E-LEARNING",
+  "titre": "Anesthésie et analgésie du patient en chirurgie ambulatoire",
+  "publics": "Anesthésie-réanimation",
+  "heures": 11,
+  "jours": null,
+  "intituleFormat": "Formation continue et audit clinique",
+  "descriptionFormat": "Programme intégré : associez connaissances et amélioration de vos pratiques professionnelles.",
+  "descriptionDuree": "À suivre en ligne, à votre rythme, depuis tout lieu disposant d’une connexion internet.",
+  "tarif": {
+    "libelle": "INDEM",
+    "centimes": 15750,
+    "texte": "Recevez jusqu’à {montant} d’indemnités",
+    "financement": "Formation éligible aux financements DPC",
+    "reserve": "(sous réserve de la disponibilité de vos droits)",
+    "emphasis": "DPC"
+  },
+  "objectifs": [
+    {
+      "texte": "Sélectionner les patients éligibles à la chirurgie ambulatoire. ",
+      "gras": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    {
+      "texte": "Maîtriser les techniques d’anesthésie adaptées à la chirurgie ambulatoire.",
+      "gras": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "texte": "Optimiser la prise en charge de la douleur postopératoire par une approche multimodale.",
+      "gras": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "texte": "Prévenir, repérer et gérer les complications péri-opératoires courantes.",
+      "gras": [
+        [
+          0,
+          26
+        ]
+      ]
+    },
+    {
+      "texte": "Sécuriser le parcours patient et améliorer la qualité des soins en ambulatoire.",
+      "gras": [
+        [
+          0,
+          10
+        ]
+      ]
+    }
+  ],
+  "resume": [
+    {
+      "texte": "L’anesthésie et l’analgésie en chirurgie ambulatoire s’inscrivent dans une dynamique d’optimisation des parcours de soins, avec un enjeu majeur de sécurité, d’efficience et de qualité. ",
+      "gras": [
+        [
+          128,
+          185
+        ]
+      ]
+    },
+    {
+      "texte": "Le développement de l’ambulatoire, encouragé au niveau national, impose de renforcer la maîtrise des critères de sélection des patients, des techniques anesthésiques, de la gestion de la douleur postopératoire et de la prévention des complications susceptibles de retarder le retour à domicile ou d’entraîner une réhospitalisation. ",
+      "gras": [
+        [
+          75,
+          96
+        ]
+      ]
+    },
+    {
+      "texte": "",
+      "gras": []
+    },
+    {
+      "texte": "Cette formation vise à accompagner les professionnels d’anesthésie-réanimation dans l’amélioration de leurs pratiques au service d’une prise en charge ambulatoire sûre et adaptée.",
+      "gras": [
+        [
+          135,
+          179
+        ]
+      ]
+    }
+  ],
+  "photo": {
+    "source": "assets/visuels/anesth-el-place-5100438d.png",
+    "zoom": 1,
+    "dx": -8,
+    "dy": -10,
+    "taillePlacee": true
+  },
+  "composition": {
+    "margePublic": 85.375,
+    "espaceTitrePublic": 93.458,
+    "retraitObjectifs": 76,
+    "ecartPastille": 176.168,
+    "espaceObjectifs": 69.668,
+    "interligneObjectifs": 12,
+    "espaceResume": 59.668,
+    "cesureResume": true
+  }
+}

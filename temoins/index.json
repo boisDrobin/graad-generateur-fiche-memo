@@ -1,0 +1,26 @@
+[
+  {
+    "id": "DERMATO_CV_FC_7H_299_CAC",
+    "nom": "Dermatologie"
+  },
+  {
+    "id": "ANESTH_EL_PI_11H_338_ACC",
+    "nom": "Anesthésie"
+  },
+  {
+    "id": "MIXTE_CV_FC_16H_003_XXX",
+    "nom": "Maîtrise de stage"
+  },
+  {
+    "id": "CARDIO_EL_FC_4H_253_IAM",
+    "nom": "Cardiologie"
+  },
+  {
+    "id": "KINE_CV_FC_7H_9b616_GON",
+    "nom": "Kinésithérapie · FIF PL"
+  },
+  {
+    "id": "KINE_EL_EPP-AC_7H_239",
+    "nom": "Kinésithérapie · EPP"
+  }
+]

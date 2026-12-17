@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiches mémo · GRAAD Santé</title>
+  <link rel="icon" type="image/png" href="assets/logos/symbole-g-teinte-72a8e3e4.png">
+  <link rel="stylesheet" href="application/style.css">
+</head>
+<body spellcheck="false">
+  <header id="barre"></header>
+  <main id="editeur">
+    <article id="panneau">
+      <div id="fiche"></div>
+      <nav id="rubriques" aria-label="Rubriques de la fiche"></nav>
+      <div id="formulaire"></div>
+      <footer id="suite"></footer>
+    </article>
+    <aside id="apercu" aria-label="Prévisualisation">
+      <div id="outils"></div>
+      <div id="feuille" tabindex="0" aria-label="Aperçu de la fiche. Déplacer en maintenant le bouton de la souris.">
+        <div id="support"><div id="page"></div></div>
+      </div>
+      <div id="erreurRendu" hidden role="alert"></div>
+    </aside>
+  </main>
+  <main id="liste" hidden></main>
+  <dialog id="dialogue" aria-labelledby="titreDialogue"></dialog>
+  <div id="menu" hidden></div>
+  <div id="message" hidden role="status"></div>
+  <div id="attente">Chargement de l’atelier…</div>
+  <script type="module" src="application/demarrage.js"></script>
+</body>
+</html>

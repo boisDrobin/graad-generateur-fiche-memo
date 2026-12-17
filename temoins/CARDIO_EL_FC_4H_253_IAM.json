@@ -1,0 +1,118 @@
+{
+  "financeur": "DPC",
+  "reference": "94632626253",
+  "labelReference": "Référence DPC",
+  "modalite": "EL",
+  "action": "FC",
+  "macaron": "DPC",
+  "pastille": "100% E-LEARNING",
+  "titre": "L’IA en médecine : enjeux légaux, risques et utilisation au quotidien",
+  "publics": "Médecine cardiovasculaire",
+  "heures": 4,
+  "jours": null,
+  "intituleFormat": "Formation continue en e-learning",
+  "descriptionFormat": "Renforcez et actualisez vos connaissances grâce à un parcours flexible en ligne.",
+  "descriptionDuree": "À suivre en ligne, à votre rythme, depuis tout lieu disposant d’une connexion internet.",
+  "tarif": {
+    "libelle": "COÛT",
+    "centimes": null,
+    "texte": "Formation prise en charge à 100 %",
+    "financement": "Formation éligible aux financements DPC",
+    "reserve": "(sous réserve de la disponibilité de vos droits)",
+    "emphasis": "DPC",
+    "gras": [
+      [
+        10,
+        33
+      ]
+    ]
+  },
+  "objectifs": [
+    {
+      "texte": "Identifier les usages pertinents de l’IA en cardiologie.",
+      "gras": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "texte": "Construire des prompts adaptés aux situations cardiovasculaires.",
+      "gras": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "texte": "Repérer les biais, hallucinations et limites des outils d’IA.",
+      "gras": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "texte": "Sécuriser les données, la traçabilité et la responsabilité médicale.",
+      "gras": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "texte": "Intégrer l’IA sans remplacer le jugement clinique du cardiologue.",
+      "gras": [
+        [
+          0,
+          8
+        ]
+      ]
+    }
+  ],
+  "resume": [
+    {
+      "texte": "L’intelligence artificielle se développe rapidement en cardiologie, avec des applications en analyse automatisée d’ECG, interprétation d’imagerie, stratification du risque cardiovasculaire, détection précoce d’arythmie, suivi à distance ou rédaction médicale. Ces outils peuvent améliorer la précision diagnostique, anticiper les événements cardiovasculaires et optimiser les parcours de soins. Leur usage impose toutefois une vigilance face aux biais, aux hallucinations, aux décisions opaques, aux données issues de dispositifs connectés et aux enjeux éthiques et réglementaires. ",
+      "gras": [
+        [
+          423,
+          436
+        ],
+        [
+          547,
+          582
+        ]
+      ]
+    },
+    {
+      "texte": "Cette formation vise à aider les cardiologues à utiliser l’IA de manière critique, sécurisée et responsable, sans remplacer le raisonnement clinique ni la relation médecin-patient.",
+      "gras": [
+        [
+          48,
+          107
+        ]
+      ]
+    }
+  ],
+  "photo": {
+    "source": "assets/visuels/cardio-el-place-e978eb10.png",
+    "zoom": 1,
+    "dx": -11,
+    "dy": -8,
+    "taillePlacee": true
+  },
+  "composition": {
+    "margePublic": 63.375,
+    "espaceTitrePublic": 92.458,
+    "retraitObjectifs": 78,
+    "ecartPastille": 168.168,
+    "espaceObjectifs": 31.668,
+    "interligneObjectifs": 14,
+    "espaceResume": 59.668,
+    "cesureResume": true
+  }
+}

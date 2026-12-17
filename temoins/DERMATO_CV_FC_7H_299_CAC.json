@@ -1,0 +1,137 @@
+{
+  "financeur": "DPC",
+  "reference": "94632626299",
+  "labelReference": "Référence DPC",
+  "modalite": "CV",
+  "action": "FC",
+  "macaron": "CV",
+  "pastille": "CLASSE VIRTUELLE",
+  "titre": "Carcinomes cutanés en pratique dermatologique : diagnostic dermoscopique, évaluation du risque et orientation thérapeutique",
+  "publics": "Dermatologie et vénéréologie",
+  "heures": 7,
+  "jours": 1,
+  "intituleFormat": "Formation continue en classe virtuelle",
+  "descriptionFormat": "Participez à la classe virtuelle depuis n’importe quel lieu équipé d’une connexion internet",
+  "descriptionDuree": "Formation en classe virtuelle sur une journée",
+  "tarif": {
+    "libelle": "INDEM",
+    "centimes": 31500,
+    "texte": "Recevez jusqu’à {montant} d’indemnités",
+    "financement": "Formation éligible aux financements DPC",
+    "reserve": "(sous réserve de la disponibilité de vos droits)",
+    "emphasis": "DPC"
+  },
+  "objectifs": [
+    {
+      "texte": "Différencier les carcinomes basocellulaires et épidermoïdes.",
+      "gras": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    {
+      "texte": "Identifier les critères cliniques et dermoscopiques.",
+      "gras": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "texte": "Interpréter les données histologiques et d’imagerie.",
+      "gras": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    {
+      "texte": "Stratifier le risque tumoral.",
+      "gras": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "texte": "Adapter le traitement au profil du patient.",
+      "gras": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "texte": "Organiser le suivi et la coordination multidisciplinaire.",
+      "gras": [
+        [
+          0,
+          10
+        ]
+      ]
+    }
+  ],
+  "resume": [
+    {
+      "texte": "Les carcinomes cutanés occupent une place importante dans la pratique quotidienne du dermatologue. Leur diagnostic précoce et précis repose sur l’examen clinique, la dermoscopie, la confirmation histologique et, selon les situations, les techniques d’imagerie complémentaires.",
+      "gras": []
+    },
+    {
+      "texte": "",
+      "gras": []
+    },
+    {
+      "texte": "Cette formation vise à actualiser les connaissances des dermatologues sur les carcinomes basocellulaires et épidermoïdes, à renforcer leurs compétences diagnostiques et à optimiser l’évaluation du risque tumoral. ",
+      "gras": [
+        [
+          23,
+          51
+        ],
+        [
+          124,
+          151
+        ],
+        [
+          171,
+          180
+        ]
+      ]
+    },
+    {
+      "texte": "",
+      "gras": []
+    },
+    {
+      "texte": "Elle s’appuie sur l’analyse d’images et de situations cliniques pour adapter les stratégies thérapeutiques, identifier les situations complexes et organiser un suivi coordonné, conformément aux recommandations scientifiques.",
+      "gras": [
+        [
+          177,
+          224
+        ]
+      ]
+    }
+  ],
+  "photo": {
+    "source": "assets/visuels/dermato-cv-place-e125ff62.png",
+    "zoom": 1,
+    "dx": -10,
+    "dy": -5,
+    "taillePlacee": true
+  },
+  "composition": {
+    "margePublic": 59.375,
+    "espaceTitrePublic": 91.458,
+    "retraitObjectifs": 84,
+    "ecartPastille": 176.168,
+    "espaceObjectifs": 56.668,
+    "interligneObjectifs": 14,
+    "espaceResume": 47.668,
+    "cesureResume": true
+  }
+}

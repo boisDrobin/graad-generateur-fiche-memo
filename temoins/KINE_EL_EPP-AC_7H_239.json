@@ -1,0 +1,129 @@
+{
+  "financeur": "DPC",
+  "reference": "94632425239",
+  "labelReference": "Référence DPC",
+  "modalite": "EL",
+  "action": "EPP-AC",
+  "macaron": "AC",
+  "pastille": "100% E-LEARNING",
+  "titre": "Trouble du spectre autistique chez l’enfant : repérage, diagnostic et accompagnement",
+  "publics": "Masseur-kinésithérapeute",
+  "heures": 7,
+  "jours": null,
+  "intituleFormat": "Formation e-learning avec audit clinique",
+  "descriptionFormat": "Évaluez vos pratiques professionnelles et faites-les évoluer grâce à un parcours structuré.",
+  "descriptionDuree": "À suivre en ligne, à votre rythme, depuis tout lieu disposant d’une connexion internet.",
+  "tarif": {
+    "libelle": "INDEM",
+    "centimes": 13300,
+    "texte": "Recevez jusqu’à {montant} d’indemnités",
+    "financement": "Formation éligible aux financements DPC",
+    "reserve": "(sous réserve de la disponibilité de vos droits)",
+    "emphasis": "DPC"
+  },
+  "objectifs": [
+    {
+      "texte": "Repérer les signes d’alerte évocateurs d’un TSA chez l’enfant.",
+      "gras": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "texte": "Comprendre le repérage, le parcours diagnostique et les ressources adaptées.",
+      "gras": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "texte": "Adapter l’accueil, le suivi et l’accompagnement en kinésithérapie libérale.",
+      "gras": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "texte": "Accompagner l’enfant, sa famille et son environnement au quotidien.",
+      "gras": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "texte": "Faire évoluer ses pratiques professionnelles grâce à l’audit clinique.",
+      "gras": [
+        [
+          0,
+          13
+        ]
+      ]
+    }
+  ],
+  "resume": [
+    {
+      "texte": "",
+      "gras": []
+    },
+    {
+      "texte": "Cette formation a été conçue pour permettre aux kinésithérapeutes libéraux d’intervenir dans le repérage, le suivi et l’accompagnement des enfants porteurs de TSA. ",
+      "gras": [
+        [
+          93,
+          134
+        ]
+      ]
+    },
+    {
+      "texte": "",
+      "gras": []
+    },
+    {
+      "texte": "Face à l’errance diagnostique encore fréquente, elle apporte des repères sur les signes d’alerte, le parcours de diagnostic, l’accompagnement de l’enfant et de son entourage familial et social, ainsi que des clés pratiques pour adapter l’accueil et la prise en charge au cabinet. ",
+      "gras": [
+        [
+          8,
+          46
+        ]
+      ]
+    },
+    {
+      "texte": "",
+      "gras": []
+    },
+    {
+      "texte": "Elle s’inscrit dans une démarche d’amélioration des pratiques professionnelles grâce à l’audit clinique.",
+      "gras": [
+        [
+          33,
+          78
+        ]
+      ]
+    }
+  ],
+  "photo": {
+    "source": "assets/visuels/kine-el-place-e0c346d2.png",
+    "zoom": 1,
+    "dx": -12,
+    "dy": -9,
+    "taillePlacee": true
+  },
+  "composition": {
+    "margePublic": 75.375,
+    "espaceTitrePublic": 98.458,
+    "retraitObjectifs": 78,
+    "ecartPastille": 176.168,
+    "espaceObjectifs": 69.668,
+    "interligneObjectifs": 12,
+    "espaceResume": 59.668,
+    "cesureResume": true
+  }
+}

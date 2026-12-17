@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/logos/symbole-g-teinte-72a8e3e4.png">
+<title>Guide utilisateur · GRAAD Santé</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{display:block;overflow:auto;background:#f4f7f6;height:auto}
+main{max-width:880px;background:white;margin:32px auto;border:1px solid var(--stroke);border-radius:16px;padding:clamp(22px,6vw,65px);font-size:16px;line-height:1.65}
+header{justify-content:space-between;margin-bottom:32px}header img{width:128px}
+h1{font-size:32px}h2{margin:34px 0 12px;color:#085e56}
+p,li{margin:9px 0}nav{margin:24px 0;flex-wrap:wrap;font-size:14px;gap:8px 18px}
+kbd{font-size:14px;white-space:nowrap}strong{font-weight:600}
+@media print{body{background:white}main{margin:0;padding:0;border:0}nav{display:none}h2{break-after:avoid}}
+</style></head>
+<body spellcheck="false"><main>
+<header><img src="../assets/logos/graad-sante-place-d7e169a4.png" alt="GRAAD Santé"><a href="../">Ouvrir l’éditeur</a></header>
+<h1>Créer une fiche mémo</h1>
+<p>Guide utilisateur · Version web</p>
+<nav><a href="#debut">Démarrer</a><a href="#contenu">Saisie</a><a href="#import">ChatGPT</a><a href="#finance">Financement</a><a href="#photo">Photo</a><a href="#sortie">Export</a><a href="#stockage">Sauvegarde</a><a href="#aide">Dépannage</a></nav>
+<h2 id="debut">Votre première fiche</h2>
+<ol>
+<li>Ajoutez l’éditeur aux favoris de votre navigateur. Utilisez toujours le même navigateur et le même profil. Après un premier usage, la dernière fiche enregistrée se rouvre.</li>
+<li>Ouvrez <strong>Modèles</strong> et choisissez la configuration la plus proche. « Utiliser ce modèle » crée une copie dans la bibliothèque. Vous pouvez aussi cliquer sur <strong>Nouvelle fiche</strong>. Au premier lancement, le modèle Dermatologie est affiché et la première modification en crée une copie.</li>
+<li>Cliquez sur le crayon pour donner un nom de travail à la fiche. Ce nom reste dans la bibliothèque. Sur une nouvelle fiche sans nom, l’intitulé sert de nom.</li>
+<li>Renseignez les six rubriques ou utilisez <strong>Importer</strong>. Vérifiez toutes les informations du modèle, notamment la référence, les mentions, la durée, la photo et la spécialité.</li>
+<li>Contrôlez l’état à côté d’<strong>Aperçu</strong> et lisez la page. Quand elle est prête, cliquez sur <strong>Exporter</strong> pour le PDF commercial.</li>
+</ol>
+<h2 id="contenu">Saisir et corriger les contenus</h2>
+<p><strong>Général.</strong> Le public cible est le texte imprimé. Choisissez séparément une ou plusieurs professions pour le calcul. Le financeur détermine la proposition de libellé de référence. Les volets dépliables donnent accès au nom du fichier, aux références, au téléphone, au courriel et aux mentions légales.</p>
+<p><strong>Formation.</strong> Choisissez l’action et la modalité. Saisissez les heures et, en classe virtuelle, le nombre de journées. Par exemple 7,5 signifie sept heures et demie. Les durées et mentions issues des modèles sont modifiables. Utilisez <strong>Rétablir</strong> près d’une correction manuelle pour récupérer la proposition. Les cas sans exemple peuvent nécessiter un texte et un macaron explicites. Le macaron des vignettes cliniques manque encore.</p>
+<p><strong>Objectifs.</strong> Ajoutez et modifiez chaque objectif, déplacez-le avec les flèches ou retirez-le avec la corbeille. Entrée ajoute une ligne. Pour plusieurs objectifs, utilisez <strong>Coller une liste</strong>, avec un objectif par ligne. Les puces et numérotations courantes sont nettoyées. La case de remplacement permet de repartir de votre liste au lieu de l’ajouter. Les 295 à 300 caractères servent de repère. Espaces et ponctuation comptent, puces et retours sont exclus. Le bouton G applique le gras.</p>
+<p><strong>Résumé.</strong> Collez votre contexte réduit directement dans l’éditeur. Les paragraphes et les passages en gras compatibles sont repris. Pour remplacer un modèle, cliquez dans le texte puis faites <kbd>Ctrl+A</kbd> et <kbd>Ctrl+V</kbd>. Entrée crée un paragraphe, deux fois Entrée laissent une ligne vide. Sélectionnez un passage et pressez <kbd>Ctrl+B</kbd> ou G. « Effacer le format » retire le gras de la sélection ou de toute la zone sans sélection.</p>
+<h2 id="import">Importer les textes préparés par ChatGPT</h2>
+<p><a href="donnees/prompt.txt" download>Télécharger le prompt prêt à copier</a> · <a href="donnees/exemple.json" download>Télécharger un exemple JSON fictif</a></p>
+<ol>
+<li>Dans <strong>Importer</strong>, copiez le prompt et utilisez-le avec votre déroulé pédagogique dans ChatGPT. Retirez les données personnelles ou confidentielles avant tout partage.</li>
+<li>Collez la réponse JSON et choisissez <strong>Vérifier le contenu</strong>, ou ouvrez le fichier JSON. Les champs absents, vides ou incompatibles sont signalés ou ignorés. Les champs existants restent en place.</li>
+<li>Décochez les valeurs que vous souhaitez conserver puis appliquez la sélection. Une liste cochée remplace la liste entière. Annulez avec <kbd>Ctrl+Z</kbd> si nécessaire.</li>
+</ol>
+<p>L’application n’envoie rien à ChatGPT. Vous pouvez aussi rédiger directement les textes ou utiliser l’exemple avec une fiche vierge. Ajoutez alors votre photo et remplacez les informations fictives.</p>
+<h2 id="finance">Vérifier le financement</h2>
+<p>Choisissez <strong>Indemnisation</strong> pour afficher un montant, ou <strong>Coût / prise en charge</strong> pour une phrase que vous renseignez. La part PS correspond au professionnel. La part ODPC reste dans le détail du calcul. Le montant proposé est une estimation sur la grille 2026 archivée, sans contrôle des droits individuels. Vérifiez le millésime et les conditions réelles. Un montant nul ne garantit aucune prise en charge du coût.</p>
+<p>Pour un programme intégré, renseignez séparément les heures FC et EPP si elles sont connues. Leur somme doit correspondre à la durée. Pour le FIF PL, un barème absent ou un cas ambigu, renseignez le bloc manuellement. La case MSU est destinée à la formation initiale documentée. Si vous modifiez le contexte, relisez et confirmez les corrections financières conservées. Gardez le marqueur <strong>{montant}</strong> dans la phrase d’indemnisation.</p>
+<p><strong>Logos des financeurs.</strong> Le site est livré sans ces logos. Si vous êtes autorisé à utiliser le coin ODPC de la V1, ouvrez le menu <strong>… → Logo ODPC</strong> et choisissez le PNG de placement. Ce choix reste dans le profil courant. Les prochains rendus DPC incluront le logo. Pour le FIF PL, vérifiez les mentions commerciales avant diffusion, y compris sur les anciennes fiches restaurées.</p>
+<h2 id="photo">Importer et cadrer une photo</h2>
+<p>Déposez un PNG, JPEG ou WebP sur l’éditeur, ou utilisez <strong>Photo</strong> puis <strong>Importer une photo</strong> ou <kbd>Ctrl+V</kbd>. Déplacez l’image dans le cadre par glissement ou avec les flèches. Ajustez le zoom avec le curseur, la molette ou les boutons. Le macaron reste fixe. « Réinitialiser » revient au cadrage de départ.</p>
+<p>Si l’indicateur de définition devient orange, réduisez le zoom ou choisissez une image plus grande. Cet avertissement n’empêche pas l’export. La suppression d’une photo laisse la fiche enregistrable en brouillon.</p>
+<h2 id="sortie">Contrôler et exporter</h2>
+<p>Le titre et les publics partagent la même hauteur disponible. Les jauges indiquent l’encombrement lu dans le moteur, en pixels de la page source. Orange signifie peu de place. Un dépassement mesuré bloque l’export jusqu’à correction. Cliquez sur l’état de l’aperçu puis sur le problème pour rejoindre sa rubrique. Le contenu saisi reste accessible dans les champs, même au-delà de la page.</p>
+<p>Les boutons de zoom, le pourcentage et le double-clic permettent de vérifier les détails à 100 %. Faites glisser la page agrandie. « Ajuster » affiche toute la fiche. La dernière icône agrandit l’aperçu dans la fenêtre. Échap permet de revenir au formulaire.</p>
+<p><strong>Exporter</strong> télécharge le PDF 150 ppp. La flèche attenante donne accès au PDF 300 ppp, au PNG 300 ppp et au ZIP des trois formats. Personnalisez le nom avant le téléchargement. Les PDF sont des images A4 sans texte sélectionnable. Pour imprimer, utilisez la version 300 ppp sur papier A4 et contrôlez les réglages de taille et les marges de votre imprimante.</p>
+<h2 id="stockage">Retrouver et sauvegarder le travail</h2>
+<p>Le menu <strong>…</strong> permet d’enregistrer, de dupliquer, de sauvegarder une copie portable, de réinitialiser ou de supprimer la fiche. Dans <strong>Bibliothèque</strong>, utilisez la recherche et le tri. Les dernières modifications apparaissent en premier. Les fiches incomplètes sont également enregistrées.</p>
+<p>Les données se trouvent dans IndexedDB sur ce poste, dans le profil du navigateur pour l’origine du site. La version installée et la version web ont des bibliothèques séparées. Pour le transfert, utilisez « Tout sauvegarder » dans la première, puis « Restaurer » dans la seconde. Les autres sites sur le même domaine peuvent partager cet espace de stockage. Utilisez un profil et un domaine de confiance. Évitez les fenêtres privées. Attendez la mention « Enregistrée sur cet appareil » avant de fermer ou pressez <kbd>Ctrl+S</kbd>.</p>
+<p class="note">Effacer les données du site ou le profil peut supprimer la bibliothèque. Utilisez régulièrement « Tout sauvegarder » et déplacez le fichier .graad.json vers un emplacement sûr. Cette sauvegarde contient les textes et photos en clair. Elle est distincte du ZIP destiné à la diffusion.</p>
+<p>Pour transférer une fiche ou la bibliothèque, utilisez <strong>Restaurer</strong> dans le navigateur de destination. Vérifiez les noms proposés. Chaque restauration crée des copies et ne remplace aucune fiche existante. Les annulations restent disponibles uniquement pendant l’édition de la fiche en cours.</p>
+<h2 id="aide">Raccourcis et dépannage</h2>
+<p><kbd>Ctrl+S</kbd> enregistrer · <kbd>Ctrl+Z</kbd> annuler · <kbd>Ctrl+Y</kbd> rétablir · <kbd>Ctrl+B</kbd> gras · <kbd>Échap</kbd> fermer une fenêtre ou quitter l’aperçu agrandi.</p>
+<ul>
+<li>Si la page ne se charge pas, vérifiez la connexion et l’adresse du site. Ne videz pas les données du site sans sauvegarde.</li>
+<li>Si Georgia Bold manque, utilisez un poste disposant de cette police sous licence puis rechargez l’application.</li>
+<li>Si l’enregistrement échoue, téléchargez d’abord une copie portable et gardez l’onglet ouvert. Vérifiez l’espace disponible. En cas de conflit entre onglets, dupliquez la fiche pour conserver les deux versions.</li>
+<li>Si vous ne retrouvez pas un export, consultez les téléchargements de votre navigateur avec <kbd>Ctrl+J</kbd>.</li>
+</ul>
+</main></body></html>

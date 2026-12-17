@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "nom": "Atelier de coordination · Exemple fictif",
+  "titre": "Coordonner une réunion d’équipe en cabinet de groupe",
+  "publics": "Médecins généralistes exerçant en cabinet de groupe",
+  "professions": ["medecins"],
+  "reference": "EXEMPLE-001",
+  "financeur": "DPC",
+  "modalite": "CV",
+  "action": "FC",
+  "heures": 7,
+  "jours": 1,
+  "annee": 2026,
+  "msu": false,
+  "sigle": "MG",
+  "numeroCourt": "001",
+  "code": "COO",
+  "typeTarif": "INDEM",
+  "objectifs": [
+    "**Définir** le rôle de chaque participant à la réunion.",
+    "**Préparer** un ordre du jour adapté aux priorités de l’équipe.",
+    "**Organiser** les échanges sur un temps limité.",
+    "**Rédiger** un relevé de décisions clair et partagé.",
+    "**Planifier** les étapes de suivi avec les professionnels concernés."
+  ],
+  "resume": [
+    "Quand plusieurs professionnels se partagent un cabinet, les réunions d’équipe permettent de clarifier les responsabilités et de suivre les décisions prises ensemble.",
+    "",
+    "Les participants préparent une réunion à partir d’un exemple fictif. Ils choisissent les sujets à traiter, évaluent le temps à leur consacrer et définissent **un ordre du jour partagé**.",
+    "",
+    "Un exercice de mise en situation leur permet ensuite de répartir les prises de parole et de préparer **un relevé de décisions** utilisable par toute l’équipe."
+  ]
+}

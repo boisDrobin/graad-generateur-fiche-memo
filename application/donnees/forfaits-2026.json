@@ -1,0 +1,426 @@
+{
+  "annee": 2026,
+  "revision": "Grilles ANDPC archivées le 16/12/2026",
+  "professions": {
+    "biologistes": {
+      "nom": "Biologistes",
+      "quota": 18,
+      "source": "https://www.agencedpc.fr/sites/default/files/2025-12/Forfaits_biologistes_2026.pdf",
+      "sha256": "01223125d343cdc964926570b6f90b857ef4cef94211a4a36b86425fd8ae60f8",
+      "CV": {
+        "fc": {
+          "odpc": 6720,
+          "ps": 5600
+        },
+        "epp": {
+          "odpc": 8060,
+          "ps": 5600
+        },
+        "pi_fc": {
+          "odpc": 6720,
+          "ps": 5600
+        },
+        "pi_epp_gdr": {
+          "odpc": 8060,
+          "ps": 5600
+        }
+      },
+      "EL": {
+        "fc": {
+          "odpc": 4200,
+          "ps": null
+        },
+        "epp": {
+          "odpc": 5040,
+          "ps": 2800
+        },
+        "pi_fc": {
+          "odpc": 4200,
+          "ps": null
+        },
+        "pi_epp_gdr": {
+          "odpc": 5040,
+          "ps": 2800
+        }
+      }
+    },
+    "chirurgiens_dentistes": {
+      "nom": "Chirurgiens-dentistes",
+      "quota": 18,
+      "source": "https://www.agencedpc.fr/sites/default/files/2025-12/Forfaits_chirurgiens_dentistes_2026.pdf",
+      "sha256": "a40d0830a49dc04b7e528c0ebae4e18d388f72aaee81829e33179aea6d428eec",
+      "CV": {
+        "fc": {
+          "odpc": 5280,
+          "ps": 4400
+        },
+        "epp": {
+          "odpc": 6340,
+          "ps": 4400
+        },
+        "pi_fc": {
+          "odpc": 5280,
+          "ps": 4400
+        },
+        "pi_epp_gdr": {
+          "odpc": 6340,
+          "ps": 4400
+        }
+      },
+      "EL": {
+        "fc": {
+          "odpc": 3300,
+          "ps": null
+        },
+        "epp": {
+          "odpc": 3960,
+          "ps": 2200
+        },
+        "pi_fc": {
+          "odpc": 3300,
+          "ps": null
+        },
+        "pi_epp_gdr": {
+          "odpc": 3960,
+          "ps": 2200
+        }
+      }
+    },
+    "infirmiers": {
+      "nom": "Infirmiers",
+      "quota": 14,
+      "source": "https://www.agencedpc.fr/sites/default/files/2025-12/Forfaits_infirmiers_2026.pdf",
+      "sha256": "462f6fb10899579ae6d443a067437c893b8d7a222aa5d13b393ff109eccd8301",
+      "CV": {
+        "fc": {
+          "odpc": 4560,
+          "ps": 3800
+        },
+        "epp": {
+          "odpc": 5470,
+          "ps": 3800
+        },
+        "pi_fc": {
+          "odpc": 4560,
+          "ps": 3800
+        },
+        "pi_epp_gdr": {
+          "odpc": 5470,
+          "ps": 3800
+        }
+      },
+      "EL": {
+        "fc": {
+          "odpc": 2850,
+          "ps": null
+        },
+        "epp": {
+          "odpc": 3420,
+          "ps": 1900
+        },
+        "pi_fc": {
+          "odpc": 2850,
+          "ps": null
+        },
+        "pi_epp_gdr": {
+          "odpc": 3420,
+          "ps": 1900
+        }
+      }
+    },
+    "masseurs_kinesitherapeutes": {
+      "nom": "Masseurs-kinésithérapeutes",
+      "quota": 14,
+      "source": "https://www.agencedpc.fr/sites/default/files/2025-12/Forfaits_masseurs_kinesitherapeutes_2026.pdf",
+      "sha256": "cd3c743b65487e3dc825cc8fa4b63850d81be0d4acdb8ed3bcfd6d14cba24479",
+      "CV": {
+        "fc": {
+          "odpc": 4560,
+          "ps": 3800
+        },
+        "epp": {
+          "odpc": 5470,
+          "ps": 3800
+        },
+        "pi_fc": {
+          "odpc": 4560,
+          "ps": 3800
+        },
+        "pi_epp_gdr": {
+          "odpc": 5470,
+          "ps": 3800
+        }
+      },
+      "EL": {
+        "fc": {
+          "odpc": 2850,
+          "ps": null
+        },
+        "epp": {
+          "odpc": 3420,
+          "ps": 1900
+        },
+        "pi_fc": {
+          "odpc": 2850,
+          "ps": null
+        },
+        "pi_epp_gdr": {
+          "odpc": 3420,
+          "ps": 1900
+        }
+      }
+    },
+    "medecins": {
+      "nom": "Médecins",
+      "quota": 21,
+      "source": "https://www.agencedpc.fr/sites/default/files/2025-12/Forfaits_medecins_2026.pdf",
+      "sha256": "67307fe1884e6be0ba0f2bc4730bb141c03848be9bd9976827b74b72a7bc4f71",
+      "CV": {
+        "fc": {
+          "odpc": 7600,
+          "ps": 4500
+        },
+        "epp": {
+          "odpc": 9120,
+          "ps": 4500
+        },
+        "pi_fc": {
+          "odpc": 7600,
+          "ps": 4500
+        },
+        "pi_epp_gdr": {
+          "odpc": 9120,
+          "ps": 4500
+        }
+      },
+      "EL": {
+        "fc": {
+          "odpc": 4750,
+          "ps": null
+        },
+        "epp": {
+          "odpc": 5700,
+          "ps": 2250
+        },
+        "pi_fc": {
+          "odpc": 4750,
+          "ps": null
+        },
+        "pi_epp_gdr": {
+          "odpc": 5700,
+          "ps": 2250
+        }
+      }
+    },
+    "orthophonistes": {
+      "nom": "Orthophonistes",
+      "quota": 14,
+      "source": "https://www.agencedpc.fr/sites/default/files/2025-12/Forfaits_orthophonistes_2026.pdf",
+      "sha256": "0165192273eefebfb76b9e4bd4a2e77011f37aa40597bedd5f8b69b0b0ce1ef2",
+      "CV": {
+        "fc": {
+          "odpc": 3440,
+          "ps": 5200
+        },
+        "epp": {
+          "odpc": 4130,
+          "ps": 5200
+        },
+        "pi_fc": {
+          "odpc": 3440,
+          "ps": 5200
+        },
+        "pi_epp_gdr": {
+          "odpc": 4130,
+          "ps": 5200
+        }
+      },
+      "EL": {
+        "fc": {
+          "odpc": 2150,
+          "ps": null
+        },
+        "epp": {
+          "odpc": 2580,
+          "ps": 2600
+        },
+        "pi_fc": {
+          "odpc": 2150,
+          "ps": null
+        },
+        "pi_epp_gdr": {
+          "odpc": 2580,
+          "ps": 2600
+        }
+      }
+    },
+    "orthoptistes": {
+      "nom": "Orthoptistes",
+      "quota": 14,
+      "source": "https://www.agencedpc.fr/sites/default/files/2025-12/Forfaits_orthoptistes_2026.pdf",
+      "sha256": "5b8108d4927a81b55e0504e5fee32cd9a964c212eafa8aa4e69240d7e2862799",
+      "CV": {
+        "fc": {
+          "odpc": 3360,
+          "ps": 5300
+        },
+        "epp": {
+          "odpc": 4030,
+          "ps": 5300
+        },
+        "pi_fc": {
+          "odpc": 3360,
+          "ps": 5300
+        },
+        "pi_epp_gdr": {
+          "odpc": 4030,
+          "ps": 5300
+        }
+      },
+      "EL": {
+        "fc": {
+          "odpc": 2100,
+          "ps": null
+        },
+        "epp": {
+          "odpc": 2520,
+          "ps": 2650
+        },
+        "pi_fc": {
+          "odpc": 2100,
+          "ps": null
+        },
+        "pi_epp_gdr": {
+          "odpc": 2520,
+          "ps": 2650
+        }
+      }
+    },
+    "pedicures_podologues": {
+      "nom": "Pédicures-podologues",
+      "quota": 14,
+      "source": "https://www.agencedpc.fr/sites/default/files/2025-12/Forfaits_pedicures_podologues_2026.pdf",
+      "sha256": "82abdfbc79272f1738565013b92c8b3e507194fb82d8362fb3a82ef7551053ec",
+      "CV": {
+        "fc": {
+          "odpc": 3200,
+          "ps": 5500
+        },
+        "epp": {
+          "odpc": 3840,
+          "ps": 5500
+        },
+        "pi_fc": {
+          "odpc": 3200,
+          "ps": 5500
+        },
+        "pi_epp_gdr": {
+          "odpc": 3840,
+          "ps": 5500
+        }
+      },
+      "EL": {
+        "fc": {
+          "odpc": 2000,
+          "ps": null
+        },
+        "epp": {
+          "odpc": 2400,
+          "ps": 2750
+        },
+        "pi_fc": {
+          "odpc": 2000,
+          "ps": null
+        },
+        "pi_epp_gdr": {
+          "odpc": 2400,
+          "ps": 2750
+        }
+      }
+    },
+    "pharmaciens": {
+      "nom": "Pharmaciens",
+      "quota": 18,
+      "source": "https://www.agencedpc.fr/sites/default/files/2025-12/Forfaits_pharmaciens_2026.pdf",
+      "sha256": "2e29104ed0c478f228d65f6fc7e5d390ace618d3292e9750acb2d29113ba2046",
+      "CV": {
+        "fc": {
+          "odpc": 4400,
+          "ps": 5500
+        },
+        "epp": {
+          "odpc": 5280,
+          "ps": 5500
+        },
+        "pi_fc": {
+          "odpc": 4400,
+          "ps": 5500
+        },
+        "pi_epp_gdr": {
+          "odpc": 5280,
+          "ps": 5500
+        }
+      },
+      "EL": {
+        "fc": {
+          "odpc": 2750,
+          "ps": null
+        },
+        "epp": {
+          "odpc": 3300,
+          "ps": 2750
+        },
+        "pi_fc": {
+          "odpc": 2750,
+          "ps": null
+        },
+        "pi_epp_gdr": {
+          "odpc": 3300,
+          "ps": 2750
+        }
+      }
+    },
+    "sages_femmes": {
+      "nom": "Sages-femmes",
+      "quota": 18,
+      "source": "https://www.agencedpc.fr/sites/default/files/2025-12/Forfaits_sages_femmes_2026.pdf",
+      "sha256": "3ab2e64ad5a26802ad9bdc13e8977425fc7d8350bf9cf24758c5c35f7a109573",
+      "CV": {
+        "fc": {
+          "odpc": 5280,
+          "ps": 4400
+        },
+        "epp": {
+          "odpc": 6340,
+          "ps": 4400
+        },
+        "pi_fc": {
+          "odpc": 5280,
+          "ps": 4400
+        },
+        "pi_epp_gdr": {
+          "odpc": 6340,
+          "ps": 4400
+        }
+      },
+      "EL": {
+        "fc": {
+          "odpc": 3300,
+          "ps": null
+        },
+        "epp": {
+          "odpc": 3960,
+          "ps": 2200
+        },
+        "pi_fc": {
+          "odpc": 3300,
+          "ps": null
+        },
+        "pi_epp_gdr": {
+          "odpc": 3960,
+          "ps": 2200
+        }
+      }
+    }
+  }
+}

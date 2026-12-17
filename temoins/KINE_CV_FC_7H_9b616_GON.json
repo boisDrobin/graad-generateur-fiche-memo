@@ -1,0 +1,122 @@
+{
+  "financeur": "FIF PL",
+  "reference": "S0620260400117",
+  "labelReference": "Référence NACPRO",
+  "modalite": "CV",
+  "action": "FC",
+  "macaron": "CV",
+  "pastille": "CLASSE VIRTUELLE",
+  "titre": "Gonalgie : rééducation active et autogestion",
+  "publics": "Masseur-kinésithérapeute",
+  "heures": 7,
+  "jours": 1,
+  "intituleFormat": "Formation continue en classe virtuelle",
+  "descriptionFormat": "Participez à la classe virtuelle depuis n’importe quel lieu équipé d’une connexion internet.",
+  "descriptionDuree": "Formation en classe virtuelle sur une journée",
+  "tarif": {
+    "libelle": "COÛT",
+    "centimes": null,
+    "texte": "Frais pédagogiques",
+    "financement": "Formation susceptible d’être prise en charge",
+    "reserve": "par le FIF PL",
+    "emphasis": "",
+    "gras": []
+  },
+  "objectifs": [
+    {
+      "texte": "Actualiser les connaissances sur les gonalgies et leurs mécanismes.",
+      "gras": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "texte": "Identifier les signes d’alerte nécessitant une orientation médicale.",
+      "gras": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "texte": "Réaliser un bilan kinésithérapique structuré et individualisé.",
+      "gras": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "texte": "Co-construire un programme thérapeutique fondé sur l’EBP.",
+      "gras": [
+        [
+          0,
+          13
+        ]
+      ]
+    },
+    {
+      "texte": "Favoriser l’autonomie du patient par l’éducation et l’auto-rééducation.",
+      "gras": [
+        [
+          0,
+          9
+        ]
+      ]
+    }
+  ],
+  "resume": [
+    {
+      "texte": "Les gonalgies chez l’adulte sont un motif fréquent de consultation en kinésithérapie et peuvent altérer durablement la qualité de vie, la mobilité et la participation sociale. ",
+      "gras": [
+        [
+          33,
+          50
+        ]
+      ]
+    },
+    {
+      "texte": "",
+      "gras": []
+    },
+    {
+      "texte": "Leur prise en charge repose aujourd’hui sur une approche globale, intégrant les dimensions biomécaniques, neurophysiologiques et psychosociales de la douleur. ",
+      "gras": [
+        [
+          44,
+          64
+        ]
+      ]
+    },
+    {
+      "texte": "Cette formation vise à aider les kinésithérapeutes à réaliser un bilan structuré, identifier les facteurs de risque, adapter les exercices, éduquer le patient et construire un programme de rééducation actif, progressif et reproductible à domicile.",
+      "gras": [
+        [
+          23,
+          62
+        ]
+      ]
+    }
+  ],
+  "photo": {
+    "source": "assets/visuels/kine-cv-place-6a51d7ac.png",
+    "zoom": 1,
+    "dx": -16,
+    "dy": -7,
+    "taillePlacee": true
+  },
+  "composition": {
+    "margePublic": 85.375,
+    "espaceTitrePublic": 105.458,
+    "retraitObjectifs": 78,
+    "ecartPastille": 176.168,
+    "espaceObjectifs": 90.668,
+    "interligneObjectifs": 12,
+    "espaceResume": 65.668,
+    "cesureResume": false
+  }
+}

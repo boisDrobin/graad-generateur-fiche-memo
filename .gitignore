@@ -19,7 +19,6 @@
 !/index.html
 !/application/app.js
 !/application/apercu.js
-!/application/coin.js
 !/application/demarrage.js
 !/application/formulaire.js
 !/application/guide.html
@@ -63,6 +62,8 @@
 !/assets/fonts/montserrat-7.200/Montserrat-SemiBold.otf
 !/assets/fonts/montserrat-7.200/OFL.txt
 !/assets/logos/graad-sante-place-d7e169a4.png
+!/assets/logos/coin-odpc-ombre-891ae0ea.png
+!/assets/logos/coin-fif-pl-ombre-c56c9399.png
 !/assets/logos/symbole-g-teinte-72a8e3e4.png
 !/assets/macarons/classe-virtuelle-place-dfd798f5.png
 !/assets/macarons/epp-audit-place-19122e52.png

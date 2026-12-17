@@ -18,8 +18,8 @@ async function lireImage(url){
 const asset=nom=>lireImage(new URL('../assets/'+nom,import.meta.url).href);
 async function ressources(d){
   const mac=C.macarons[d.macaron];
-  if(!mac||!Object.hasOwn(C.financeurs,d.financeur))throw Error('Financeur ou macaron non documenté.');
-  const images={fond:asset(C.fond),coin:C.financeurs[d.financeur],macaron:asset('macarons/'+mac[0]),
+  if(!mac||!C.financeurs[d.financeur])throw Error('Financeur ou macaron non documenté.');
+  const images={fond:asset(C.fond),coin:asset(C.financeurs[d.financeur]),macaron:asset('macarons/'+mac[0]),
     pastille:asset(C.entete.cache),puce:asset(C.colonnes.puce),surlignage:asset(C.infos.surlignage),
     masque:asset(C.image.cache),photo:lireImage(d.photo.source)};
   const result={};
@@ -76,7 +76,7 @@ export async function rendreFiche(d,commun,options={}){
     ligne(zone,coords[0],coords[1],[t.segment(txt,s)],coords[2],center);
   }
   ctx.drawImage(img.fond,0,0);
-  if(img.coin)ctx.drawImage(img.coin,...C.coin);
+  ctx.drawImage(img.coin,...C.coin);
   journal.cadrage=placerPhoto(ctx,img.photo,img.masque,d.photo);
   ctx.drawImage(img.macaron,...C.macarons[d.macaron].slice(1));
 

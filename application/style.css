@@ -267,18 +267,5 @@ kbd{font:600 12px "Segoe UI";border:1px solid var(--stroke);background:white;pad
   #fiche{padding:8px 13px;min-height:58px}.outils .trait{display:none}
   #suite{padding-block:6px}.collection>.ligne{flex-wrap:wrap}.duo{gap:10px}
 }
-/* Réglage des deux coins de financeur. Le Canvas d’export conserve ses dimensions. */
-.logo-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
-.logo-carte{padding:16px;border:1px solid var(--stroke);border-radius:12px}
-.logo-carte h3{margin:0 0 2px;font:600 16px Montserrat,"Segoe UI",sans-serif}
-.logo-apercu{display:grid;place-items:center;background:var(--fond);border-radius:8px;margin:12px 0 10px;height:128px;overflow:hidden}
-.logo-apercu canvas{display:block;width:160px;height:128px}
-.logo-apercu>div{color:var(--mid);display:grid;justify-items:center;gap:8px;font-size:13px}
-.logo-etat{color:var(--teal);font-size:13px;font-weight:600;min-height:20px}
-.logo-actions{display:flex;align-items:center;gap:6px;margin-top:12px}
-.logo-actions .supprimer{color:var(--rouge)}
-.logo-info{display:flex;gap:9px;color:var(--mid);font-size:13px}
-.logo-info svg{margin-top:2px;color:var(--teal)}
-#logo-usage{border-left:3px solid var(--gold);padding-left:12px}
+
 @media(min-width:1051px){#barre nav:has(>button:nth-child(2):last-child){left:50%}}
-@media(max-width:640px){.logo-grille{grid-template-columns:1fr}}

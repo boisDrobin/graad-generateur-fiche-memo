@@ -1,27 +1,5 @@
 import {actions,professions,choixPhoto,vierge,champsAuto,badges,nomFiche} from './modele.js';
 
-const ouverture=new Promise((resolve,reject)=>{
-  const req=indexedDB.open('graad-memo-v1-fiches',1);
-  req.onupgradeneeded=()=>{
-    req.result.createObjectStore('documents',{keyPath:'id'});
-    req.result.createObjectStore('catalogue',{keyPath:'id'});
-  };
-  req.onerror=()=>reject(Error('Stockage local inaccessible. Autorisez les données de ce site dans le navigateur.'));
-  req.onblocked=()=>reject(Error('Fermez les autres fenêtres de GRAAD puis rechargez cette page.'));
-  req.onsuccess=()=>{req.result.onversionchange=()=>req.result.close();resolve(req.result);};
-});
-async function lire(table,id){
-  const db=await ouverture;
-  return new Promise((ok,ko)=>{
-    const s=db.transaction(table).objectStore(table);
-    const req=id?s.get(id):s.getAll();
-    req.onsuccess=()=>ok(req.result);
-    req.onerror=()=>ko(req.error);
-  });
-}
-export const catalogue=()=>lire('catalogue');
-export const ouvrir=id=>lire('documents',id);
-export const identifiant=()=>crypto.randomUUID();
 export function copie(d){
   const {photo,...data}=d;
   return {...structuredClone(data),photo:photo?{...photo}:null};
@@ -33,29 +11,6 @@ export function vignette(canvas){
   g.imageSmoothingQuality='high';
   g.drawImage(canvas,0,0,c.width,c.height);
   return c.toDataURL('image/webp',.87);
-}
-// Métadonnées légères pour la liste. Document et miniature dans la même transaction.
-export async function inscrire(records){
-  const db=await ouverture;
-  return new Promise((ok,ko)=>{
-    const tx=db.transaction(['documents','catalogue'],'readwrite');
-    const docs=tx.objectStore('documents'),index=tx.objectStore('catalogue');
-    let conflit=false;
-    tx.oncomplete=()=>ok();
-    tx.onabort=()=>ko(Error(conflit?'La version locale a changé dans un autre onglet. Dupliquez votre travail pour conserver les deux versions.':
-      tx.error?.name==='QuotaExceededError'?'Stockage plein. Téléchargez une sauvegarde portable avant de fermer.':'Enregistrement impossible. Téléchargez une sauvegarde portable.'));
-    for(const {id,d,rev,thumb,supprimer=false} of records){
-      const req=index.get(id);
-      req.onsuccess=()=>{
-        if((req.result?.rev??0)!==rev){conflit=true;tx.abort();return;}
-        if(supprimer){docs.delete(id);index.delete(id);return;}
-        const meta={id,nom:nomFiche(d),titre:d.titre,publics:d.publics,reference:d.reference,action:d.action,modalite:d.modalite,
-          date:Date.now(),rev:rev+1,thumb:thumb??req.result?.thumb??''};
-        docs.put({id,d,rev:meta.rev});
-        index.put(meta);
-      };
-    }
-  });
 }
 export const formatsPhoto=['image/png','image/jpeg','image/webp'];
 const cachePhotos=new Map();

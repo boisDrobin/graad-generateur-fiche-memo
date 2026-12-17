@@ -1,15 +1,14 @@
-import {initialiserCoin,gererCoin} from './coin.js';
 import {ic} from './icones.js';
 import {$,$$,btn,fermer,dialogue,menu,confirmer,message,erreur,note,entree} from './ui.js';
 import {rubriques,actions,modes,index,professions,grille,modele,vierge,nomFiche,nomExport,nettoyerNom,champsAuto,contexte,valeurs,calcul,centimes,euro,mesure,total,compter,paragraphe} from './modele.js';
 import {html,depuisDOM,pressePapier,nettoyerPuce,inserer,fusion,analyser,importables,affiche,marque} from './texte.js';
 import {formulaire,budget,origine} from './formulaire.js';
 import {initApercu,composer,echelle,rafraichir,glisser,cadrer,photo,photoDirecte} from './apercu.js';
-import {catalogue,ouvrir,inscrire,copie,vignette,identifiant,decoder,sauvegarde,relire} from './stockage.js';
+import {copie,decoder,sauvegarde,relire} from './stockage.js';
 import {formats,sortie,telecharger} from './telecharger.js';
 
-let d,uid,rev,section=0,vue='editeur',result,version=0,painted=-1,modifie=false,probleme='',busy=false;
-let renduTimer,saveTimer,serial=Promise.resolve(),historique=[],futur=[],groupe='',dernier=0,cartes=[],tri='recent',recherche='';
+let d,section=0,vue='editeur',result,version=0,painted=-1,modifie=false,sauvegardee=false,busy=false;
+let renduTimer,historique=[],futur=[],groupe='',dernier=0,cartes=[],tri='recent',recherche='';
 const racine=$('#formulaire'),modale=$('#dialogue'),lib=$("#liste");
 const tabIcons=['fichier','cours','euro','cible','texte','photo'];
 const set=(key,v)=>{
@@ -19,13 +18,9 @@ const set=(key,v)=>{
     path.reduce((acc,k)=>acc[k],d)[k]=v;
   }
 };
-const stocker=id=>{
-  try{if(id)localStorage.setItem('graad-memo-v1-derniere',id);else localStorage.removeItem('graad-memo-v1-derniere');}catch{}
-};
-const afficherBibliotheque=false;
 function barre(){
   $('#barre').innerHTML=`<div class="marque"><img src="assets/logos/graad-sante-place-d7e169a4.png" alt="GRAAD Santé"><span>Fiches mémo</span></div>
-    <nav aria-label="Navigation principale">${[['editeur','editer','Éditeur'],['bibliotheque','dossier','Bibliothèque'],['modeles','grille','Modèles']].filter(([key])=>afficherBibliotheque||key!=='bibliotheque').map(([key,i,texte])=>btn(key,i,texte,vue===key?'actif':'','',vue===key?'aria-current="page"':'')).join('')}</nav>
+    <nav aria-label="Navigation principale">${[['editeur','editer','Éditeur'],['modeles','grille','Modèles']].map(([key,i,texte])=>btn(key,i,texte,vue===key?'actif':'','',vue===key?'aria-current="page"':'')).join('')}</nav>
     <div class="ligne actions">${btn('aide','aide','','','Aide et raccourcis')}<span class="trait"></span>${btn('nouvelle','plus','Nouvelle fiche','secondaire')}
     ${vue==='editeur'?`<div class="split">${btn('exporter','exporter','Exporter','primaire','Exporter en PDF 150 ppp','id="exporter"')+btn('exports','descendant','','primaire','Formats et nom du fichier')}</div>`:''}</div>`;
   validite();
@@ -39,16 +34,74 @@ function entete(){
     ${btn('options','menu','','','Actions de la fiche')}</div>`;
   etat();
 }
+// Édition interne. Ces fonctions remplacent le cycle de persistance de la V1.
+// Elles utilisent le document actif et le même historique que l'éditeur local.
 function etat(){
   const s=$('#sauvegarde');
   if(!s)return;
-  s.className=probleme?'rouge-texte':'';
-  s.title=probleme||'Enregistrer (Ctrl+S)';
-  s.innerHTML=probleme?ic('alerte',14)+'Échec de la sauvegarde':!uid?ic('cadenas',13)+'Modèle protégé · copie à la première modification':
-    modifie?ic('horloge',14)+'Enregistrement…':ic('valider',14)+'Enregistrée sur cet appareil';
+  s.title='Télécharger la fiche modifiable (.graad.json) · Ctrl+S';
+  s.innerHTML=modifie?ic('horloge',14)+'Modifications en mémoire · Ctrl+S':
+    sauvegardee?ic('valider',14)+'Sauvegarde téléchargée · Ctrl+S':
+    ic('sauver',14)+'Enregistrer dans un fichier · Ctrl+S';
   $('[data-act=undo]').disabled=!historique.length;
   $('[data-act=redo]').disabled=!futur.length;
 }
+function apres(){
+  modifie=true;
+  differer();
+}
+async function charger(doc){
+  clearTimeout(renduTimer);
+  d=copie(doc);historique=[];futur=[];groupe='';modifie=false;sauvegardee=false;
+  result=null;version++;vue='editeur';section=0;
+  lib.hidden=true;$('#editeur').hidden=false;$('#apercu').classList.remove('plein');
+  initApercu();barre();entete();afficherSection(0);rafraichir(null);echelle('fit');
+  await rendu();
+}
+function creer(doc){
+  if(!modifie)return charger(doc);
+  confirmer('Remplacer la fiche en cours ?',
+    'Vos modifications sont en mémoire. Pour les garder, annulez et utilisez Ctrl+S dans l’éditeur.',
+    'Remplacer',()=>charger(doc));
+}
+async function sauvegardePortable(){
+  const token=version,doc=copie(d);
+  const fichier=await sauvegarde([doc]);
+  telecharger(fichier,(nettoyerNom(nomFiche(doc))||'Fiche')+'.graad.json');
+  if(version===token){modifie=false;sauvegardee=true;groupe='';etat();}
+  message('Téléchargement de la sauvegarde lancé');
+}
+function restaurer(){
+  let fiches,lecture=0;
+  const avis=modifie?note('La fiche en mémoire contient des modifications. Pour les conserver, annulez et utilisez Ctrl+S avant de la remplacer.','attention'):'';
+  dialogue('Restaurer une sauvegarde',`<p>Ouvrez un fichier .graad.json. Si l’archive contient plusieurs fiches, choisissez celle à ouvrir.</p>${avis}
+    <input id="archive" type="file" accept=".json,application/json"><div id="resume-archive"></div>`,
+    modifie?'Remplacer la fiche':'Ouvrir',async()=>{
+      const doc=fiches?.[Number($('#fiche-archive')?.value??0)];
+      if(!doc)throw Error('Choisissez une fiche valide.');
+      await charger(doc);
+      message('Fiche ouverte');
+    });
+  const action=$('[data-act=confirmer]',modale);
+  action.disabled=true;
+  $('#archive').onchange=async e=>{
+    const f=e.target.files[0],ticket=++lecture;
+    const caption=$('#resume-archive');
+    fiches=null;action.disabled=true;
+    caption.textContent=f?'Vérification des photos et des contenus…':'';
+    if(!f)return;
+    try{
+      const data=await relire(f);
+      if(ticket!==lecture||!modale.contains(action))return;
+      fiches=data;
+      caption.innerHTML=data.length===1?`<p>${html(nomFiche(data[0]))}</p>`:
+        `<label>Fiche à ouvrir<select id="fiche-archive">${data.map((doc,i)=>
+          `<option value="${i}">${i+1}. ${html(nomFiche(doc))} · ${html(doc.reference)}</option>`).join('')}</select></label>`;
+      action.disabled=false;
+    }catch(e){if(ticket===lecture)caption.innerHTML=note(html(e.message),'danger');}
+  };
+}
+
 function onglets(){
   $('#rubriques').innerHTML=rubriques.map((t,i)=>btn('rubrique',tabIcons[i],t,i===section?'actif':'','',`data-index="${i}" aria-pressed="${i===section}"`)).join('');
   $('#suite').innerHTML=btn('precedent','avant','Précédent','discret','',!section?'disabled':'')+
@@ -158,28 +211,6 @@ function differer(){
   renduTimer=setTimeout(rendu,90);
   majChamps();validite();etat();
 }
-function sauver(){
-  clearTimeout(saveTimer);
-  const op=async()=>{
-    if(!uid||!modifie)return;
-    const id=uid,token=version,doc=copie(d);
-    if(painted!==token)await rendu();
-    const thumb=token===painted&&result?vignette(result.canvas):undefined;
-    await inscrire([{id,d:doc,rev,thumb}]);
-    if(uid!==id)return;
-    rev++;probleme='';
-    if(token===version)modifie=false;
-    stocker(id);etat();
-  };
-  serial=serial.catch(()=>{}).then(op).catch(e=>{probleme=e.message;etat();throw e;});
-  return serial;
-}
-function apres(){
-  if(!uid){uid=identifiant();rev=0;}
-  modifie=true;probleme='';
-  differer();clearTimeout(saveTimer);
-  saveTimer=setTimeout(()=>sauver().catch(erreur),550);
-}
 function changer(key,fn,refresh=false){
   if(groupe!==key||!key||Date.now()-dernier>850){
     historique.push({d:copie(d),section});
@@ -200,29 +231,16 @@ function historiqueVers(de,vers){
   const old=de.pop();d=old.d;
   apres();entete();afficherSection(old.section,section===old.section);
 }
-async function charger(doc,id=null,revision=0,nouveau=false){
-  clearTimeout(saveTimer);clearTimeout(renduTimer);
-  uid=id;rev=revision;d=copie(doc);historique=[];futur=[];groupe='';probleme='';modifie=false;
-  result=null;version++;vue='editeur';section=0;
-  lib.hidden=true;$('#editeur').hidden=false;$('#apercu').classList.remove('plein');
-  initApercu();barre();entete();afficherSection(0);rafraichir(null);echelle('fit');
-  if(nouveau){apres();await sauver();}
-  else{stocker(uid);await rendu();}
-}
-async function creer(doc){
-  await sauver();
-  await charger(doc,identifiant(),0,true);
-}
 async function renommer(){
-  dialogue('Renommer la fiche',entree('Nom dans la bibliothèque','nom',nomFiche(d),{attr:'autofocus'})+note('Ce nom reste dans la bibliothèque. L’intitulé imprimé se modifie dans Général.'),'Renommer',async()=>{
+  dialogue('Renommer la fiche',entree('Nom de la fiche','nom',nomFiche(d),{attr:'autofocus'})+note('Ce nom sert à la sauvegarde portable. L’intitulé imprimé se modifie dans Général.'),'Renommer',async()=>{
     const s=$('#f-nom').value.trim();if(!s)throw Error('Indiquez un nom.');
-    changer('',()=>d.nom=s);entete();await sauver();
+    changer('',()=>d.nom=s);entete();
   });
 }
 function optionsFiche(){
-  return btn('renommer','editer','Renommer')+btn('enregistrer','sauver','Enregistrer maintenant')+btn('dupliquer','copie','Dupliquer')+
+  return btn('renommer','editer','Renommer')+btn('dupliquer','copie','Dupliquer')+
     btn('portable','exporter','Sauvegarde portable')+btn('restaurer','importer','Restaurer une sauvegarde')+'<hr>'+
-    btn('coin','photo','Gestion des logos')+btn('reset','reset','Revenir au modèle initial')+(uid?btn('supprimer','supprimer','Supprimer la fiche','supprimer'):'');
+    btn('reset','reset','Revenir au modèle initial');
 }
 function etatDetail(){
   const p=result?.problemes;
@@ -320,43 +338,6 @@ function collerObjectifs(){
     a.value=ps.map(p=>p.texte).join('\n');
   };
 }
-async function sauvegardePortable(documents,filename){
-  const fichier=await sauvegarde(documents);
-  telecharger(fichier,(nettoyerNom(filename)||'Fiches')+'.graad.json');
-  message('Sauvegarde portable téléchargée');
-}
-function restaurer(){
-  let fiches;
-  dialogue('Restaurer une sauvegarde',`<p>Choisissez une sauvegarde GRAAD contenant une ou plusieurs fiches. Chaque fiche sera ajoutée en tant que copie.</p>
-    <input id="archive" type="file" accept=".json,application/json"><div id="resume-archive"></div>`,'Restaurer',async()=>{
-    if(!fiches?.length)throw Error('Choisissez une sauvegarde valide.');
-    await sauver();
-    const records=[];
-    for(const doc of fiches){
-      const r=await composer(doc);
-      records.push({d:doc,id:identifiant(),rev:0,thumb:vignette(r.canvas)});
-    }
-    await inscrire(records);
-    if(records.length===1)await charger(records[0].d,records[0].id,1);
-    else await aller('bibliotheque');
-    message('Restauration terminée');
-  });
-  const action=$('[data-act=confirmer]',modale);
-  action.disabled=true;
-  $('#archive').onchange=async e=>{
-    const f=e.target.files[0];if(!f)return;
-    const caption=$('#resume-archive');
-    fiches=null;action.disabled=true;
-    caption.textContent='Vérification des photos et des contenus…';
-    try{
-      const data=await relire(f);
-      if(e.target.files[0]!==f||!modale.contains(action))return;
-      fiches=data;
-      caption.innerHTML=`<p>${data.length} fiche(s)</p>`+data.map(d=>`<p>${html(nomFiche(d))}</p>`).join('');
-      action.disabled=false;
-    }catch(e){caption.innerHTML=note(html(e.message),'danger');}
-  };
-}
 async function exporterFiche(type='leger',nom=nomExport(d)){
   if(busy)return false;
   nom=nettoyerNom(nom);
@@ -383,78 +364,46 @@ function choixExport(){
   dialogue('Exporter la fiche',`<div class="format-grid">${options}</div>${entree('Nom du fichier','sortie',nomExport(d),{hint:'L’extension sera ajoutée automatiquement.'})}
     <p class="aide">A4 portrait · Les PDF sont des images, le texte ne peut pas être sélectionné.</p>`,'Télécharger',()=>exporterFiche($('input[name=typeExport]:checked').value,$('#f-sortie').value),{icon:'exporter'});
 }
-const dateFR=n=>new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(n);
 function grilleFiches(){
   const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
   const items=cartes.filter(t=>normal([t.nom,t.titre,t.reference,t.publics,modes[t.modalite],t.action].join(' ')).includes(normal(recherche.trim())));
   if(tri==='nom')items.sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
-  else if(vue==='bibliotheque')items.sort((a,b)=>tri==='recent'?b.date-a.date:a.date-b.date);
   $('#nombre').textContent=items.length;
   $('#cartes').innerHTML=items.map(t=>{
-    const model=t.index!=null;
     return `<article class="carte" data-id="${t.id}">
       <button class="ouvrir" data-act="ouvrir">
        <div class="miniature">${t.thumb?`<img src="${t.thumb}" alt="" loading="lazy">`:ic('fichier',64)}
-       ${model?`<span class="badge">${ic('cadenas',13)} Modèle</span>`:''}</div>
+       <span class="badge">${ic('cadenas',13)} Modèle</span></div>
        <div class="desc"><div class="meta">${modes[t.modalite]} · ${html(t.reference||'Sans référence')}</div>
        <h3>${html(t.nom)}</h3><span class="lignes-carte">${html(t.titre||'Sans intitulé')}</span>
        <small>${html(t.publics||'Public à préciser')}</small></div></button>
-       <div class="bas-carte">${model?btn('ouvrir','copie','Utiliser ce modèle','lien'):`<small>${dateFR(t.date)}</small>${btn('menu-carte','menu','','','Actions de la fiche')}`}</div>
+       <div class="bas-carte">${btn('ouvrir','copie','Utiliser ce modèle','lien')}</div>
       </article>`;
-  }).join('')||`<div class="aucun">${ic('dossier',42)}<h2>${cartes.length?'Aucun résultat':'Votre bibliothèque est vide'}</h2>
-  <p>${cartes.length?'Essayez une autre recherche.':'Créez une fiche ou partez d’un modèle existant.'}</p>${cartes.length?'':btn('modeles','grille','Parcourir les modèles','primaire')}</div>`;
+  }).join('')||`<div class="aucun">${ic('dossier',42)}<h2>Aucun résultat</h2><p>Essayez une autre recherche.</p></div>`;
 }
 async function aller(dest){
   if(vue===dest&&dest==='editeur')return;
-  if(dest!=='editeur')await sauver();
+  if(!['editeur','modeles'].includes(dest))return;
   const model=dest==='modeles';
-  if(dest!=='editeur')cartes=model?index.map((m,i)=>({...modele(i),id:m.id,index:i,thumb:'application/donnees/'+m.id+'.webp'})):await catalogue();
+  if(model)cartes=index.map((m,i)=>({...modele(i),id:m.id,index:i,thumb:'application/donnees/'+m.id+'.webp'}));
   vue=dest;barre();lib.hidden=dest==='editeur';$('#editeur').hidden=!lib.hidden;
   if(lib.hidden)return;
   recherche='';tri='recent';
-  lib.innerHTML=`<div class="collection"><div class="ligne"><div><h1>${model?'Modèles':'Bibliothèque'} <span id="nombre"></span></h1>
-   <p>${model?'Choisissez un modèle pour créer une copie modifiable.':'Fiches enregistrées dans ce navigateur sur cet appareil.'}</p></div>
-   <div class="ligne">${model?'':btn('restaurer','importer','Restaurer','secondaire')+btn('backup','exporter','Tout sauvegarder','secondaire','Sauvegarder la bibliothèque',cartes.length?'':'disabled')}</div></div>
+  lib.innerHTML=`<div class="collection"><div class="ligne"><div><h1>Modèles <span id="nombre"></span></h1>
+   <p>Choisissez un modèle pour créer une copie modifiable.</p></div>
+   <div class="ligne"></div></div>
    <div class="ligne filtre"><label>${ic('chercher')}<input type="search" id="recherche" aria-label="Rechercher" placeholder="Rechercher un titre, un public, une référence…"></label>
-   <select id="tri" aria-label="Trier les fiches"><option value="recent">${model?'Ordre des modèles':'Dernières modifications'}</option>
-   <option value="nom">Nom de A à Z</option>${model?'':'<option value="ancien">Les plus anciennes</option>'}</select></div>
+   <select id="tri" aria-label="Trier les fiches"><option value="recent">Ordre des modèles</option>
+   <option value="nom">Nom de A à Z</option></select></div>
    <div id="cartes"></div></div>`;
   grilleFiches();lib.scrollTop=0;
   $('#recherche').oninput=e=>{recherche=e.target.value;grilleFiches();};
   $('#tri').onchange=e=>{tri=e.target.value;grilleFiches();};
 }
-async function supprimer(id,nom,revision){
-  confirmer('Supprimer cette fiche ?',`« ${nom} » sera définitivement retirée de la bibliothèque de ce navigateur.`,'Supprimer',async()=>{
-    clearTimeout(saveTimer);
-    await sauver();
-    await inscrire([{id,rev:id===uid?rev:revision,supprimer:true}]);
-    if(id===uid)await charger(modele(0));
-    if(afficherBibliotheque||vue==='bibliotheque')await aller('bibliotheque');
-    message('Fiche supprimée');
-  });
-}
-async function carteAction(act,id,btnEl){
+function carteAction(act,id){
   const row=cartes.find(t=>t.id===id);
-  if(row.index!=null)return creer(modele(row.index));
-  if(act==='menu-carte'){
-    menu(btnEl,`<div data-id="${id}">${btn('ouvrir','editer','Ouvrir')+btn('nom-carte','fichier','Renommer')+btn('copie-carte','copie','Dupliquer')+btn('archive-carte','exporter','Sauvegarde portable')+btn('sup-carte','supprimer','Supprimer','supprimer')}</div>`);
-    return;
-  }
-  const doc=await ouvrir(id);
-  if(!doc)throw Error('Cette fiche n’existe plus. Rouvrez la bibliothèque.');
-  if(act==='ouvrir')return charger(doc.d,id,doc.rev);
-  if(act==='sup-carte')return supprimer(id,row.nom,doc.rev);
-  if(act==='copie-carte')return creer({...doc.d,nom:row.nom+' · Copie'});
-  if(act==='archive-carte')return sauvegardePortable([doc.d],row.nom);
-  if(act==='nom-carte')dialogue('Renommer la fiche',entree('Nom dans la bibliothèque','nom',row.nom,{attr:'autofocus'}),'Renommer',async()=>{
-    const nom=$('#f-nom').value.trim();if(!nom)throw Error('Indiquez un nom.');
-    doc.d.nom=nom;await inscrire([doc]);
-    if(uid===id){d.nom=nom;rev=doc.rev+1;entete();}
-    await aller('bibliotheque');
-  });
+  if(act==='ouvrir'&&row?.index!=null)return creer(modele(row.index));
 }
-
-
 function detailBareme(){
   const c=calcul(d);
   dialogue('Détail du financement',budget(d).replace(/<button.*?<\/button>/s,'')+
@@ -463,10 +412,10 @@ function detailBareme(){
     `<small>${grille.revision} · calcul en minutes et centimes.</small>`);
 }
 function aide(){
-  dialogue('Utiliser les fiches mémo',`<p>Commencez par un modèle ou une fiche vierge. Les modifications créent une copie dans la bibliothèque de ce navigateur.</p>
+  dialogue('Utiliser les fiches mémo',`<p>Commencez par un modèle ou une fiche vierge. La fiche reste en mémoire dans cet onglet. Ctrl+S télécharge une copie modifiable.</p>
     <p>Le bouton Exporter lance le PDF commercial. Sa flèche propose la HD, le PNG, le ZIP et le nom du fichier. Cliquez sur l’état de l’aperçu pour retrouver les points à corriger.</p>
     <div class="raccourcis">${[['Ctrl+S','Enregistrer'],['Ctrl+Z / Ctrl+Y','Annuler / Rétablir'],['Ctrl+B','Mettre en gras'],['Ctrl+V','Coller une image dans Photo'],['Échap','Quitter le plein écran']].map(([k,t])=>`<p class="ligne"><kbd>${k}</kbd>${t}</p>`).join('')}</div>
-    ${note('La suppression des données du navigateur peut effacer les fiches. Utilisez régulièrement « Sauvegarde portable » dans le menu …')}
+    ${note('Avant de fermer ou de recharger, utilisez « Sauvegarde portable » dans le menu … Pour reprendre le travail, utilisez « Restaurer une sauvegarde ».')}
     <div class="ligne"><a href="application/guide.html" target="_blank" rel="noopener">Guide utilisateur</a>${btn('prompt','copie','Copier le prompt ChatGPT','lien')}</div>`);
 }
 async function promptChat(){
@@ -496,38 +445,26 @@ function focusCle(key){
 async function traiter(b){
   const k=b.dataset.act;
   if(!k||k==='confirmer')return;
-  if(k!=='options'&&k!=='menu-carte')$('#menu').hidden=true;
+  if(k!=='options')$('#menu').hidden=true;
   if(b.closest('[data-id]'))return carteAction(k,b.closest('[data-id]').dataset.id,b);
-  if(['editeur','bibliotheque','modeles'].includes(k))return aller(k);
+  if(['editeur','modeles'].includes(k))return aller(k);
   if(['plein','fullscreen','plus','moins','fit','cent'].includes(k))return echelle(k);
   if(k==='fermer')return fermer();
   if(k==='aide')return aide();
   if(k==='prompt')return promptChat();
   if(k==='nouvelle')return creer(vierge());
-  if(k==='coin')return gererCoin(async()=>{version++;await rendu();});
   if(k==='options')return menu(b,optionsFiche());
   if(k==='renommer')return renommer();
-  if(k==='enregistrer'){
-    if(!uid)apres();await sauver();message('Fiche enregistrée dans la bibliothèque');return;
-  }
+  if(k==='enregistrer'||k==='portable')return sauvegardePortable();
   if(k==='dupliquer'){
-    const doc=copie(d);doc.nom=nomFiche(doc)+' · Copie';
-    if(probleme){clearTimeout(saveTimer);await charger(doc,identifiant(),0,true);}
-    else await creer(doc);
-    return message('Copie créée');
+    changer('',()=>d.nom=nomFiche(d)+' · Copie');entete();
+    return message('Copie en mémoire · Ctrl+S pour la télécharger');
   }
-  if(k==='supprimer')return supprimer(uid,nomFiche(d),rev);
   if(k==='reset')return confirmer('Réinitialiser la fiche ?','Le contenu actuel sera remplacé par le modèle de départ ou une fiche vierge. Vous pourrez annuler cette opération.','Réinitialiser',()=>{
     const i=index.findIndex(x=>x.id===d.modele);
     changer('',()=>d={...(i<0?vierge():modele(i)),nom:d.nom},true);entete();
   });
-  if(k==='portable')return sauvegardePortable([d],nomFiche(d));
   if(k==='restaurer')return restaurer();
-  if(k==='backup'){
-    const all=await ouvrir();
-    if(!all.length)throw Error('La bibliothèque est vide.');
-    return sauvegardePortable(all.map(r=>r.d),'GRAAD-bibliotheque-'+new Date().toISOString().slice(0,10));
-  }
   if(k==='undo')return historiqueVers(historique,futur);
   if(k==='redo')return historiqueVers(futur,historique);
   if(k==='rubrique')return afficherSection(+b.dataset.index);
@@ -686,18 +623,8 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('beforeunload',e=>{
   if(modifie){e.preventDefault();e.returnValue='';}
 });
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&modifie)sauver().catch(signal);
-});
 async function demarrer(){
-  await initialiserCoin();
-  let last;
-  try{
-    const id=localStorage.getItem('graad-memo-v1-derniere');
-    if(id)last=await ouvrir(id);
-  }catch(e){erreur(e);}
-  if(last)await charger(last.d,last.id,last.rev);
-  else await charger(modele(0));
+  await charger(modele(0));
   $('#attente').hidden=true;
 }
 demarrer().catch(e=>{$('#attente').textContent='Impossible de démarrer. '+e.message;});

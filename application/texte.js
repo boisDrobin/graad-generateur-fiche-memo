@@ -90,7 +90,7 @@ export function analyser(source){
   try{o=JSON.parse(source.trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,''));}
   catch{throw Error('JSON illisible. Vérifiez les guillemets, les virgules et les accolades.');}
   if(!o||Array.isArray(o)||typeof o!=='object')throw Error('Un objet JSON est attendu.');
-  if(o.format==='graad-sante')throw Error('Utilisez « Restaurer » dans la bibliothèque pour cette sauvegarde.');
+  if(o.format==='graad-sante')throw Error('Utilisez « … → Restaurer une sauvegarde » pour ce fichier.');
   if(o.version!=null&&o.version!==1)throw Error('Version incompatible. Utilisez la version 1.');
   const ok={},erreurs=[];
   for(const [cle,val] of Object.entries(o)){

@@ -14,7 +14,7 @@ export const charte = {
     contact:['M400',11.3290715,'or',5], legales:['M400',7,'pied',5]
   },
   fond:'backgrounds/fond-commun.png',
-  financeurs: { DPC:null, 'FIF PL':null },
+  financeurs: { DPC:'logos/coin-odpc-ombre-891ae0ea.png', 'FIF PL':'logos/coin-fif-pl-ombre-c56c9399.png' },
   coin:[1930,0],
   macarons: {
     CV:['classe-virtuelle-place-dfd798f5.png',229,1094], PI:['pi-place-52afee95.png',226,1091],
